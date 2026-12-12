@@ -1,881 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<!--
-   _      _______ _______ _______ __   _ _______
-   |      |_____|    |    |______ | \  |    |
-   |_____ |     |    |    |______ |  \_|    |      SPACE
-
-        Portfolio of Utsav Paudel - ML / AI Engineer
-        https://utsavpaudel.me
--->
-<meta name="google-site-verification" content="ZEbJYnyFBVUU9wIYWU6xc_Uab5skkKEROT86mVtD4m0" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Utsav Paudel | Machine Learning Engineer &amp; AI Engineer in Nepal</title>
-<meta name="description" content="Utsav Paudel (also Utsab Paudel, Utsav Poudel) is a Machine Learning Engineer and AI Engineer in Kathmandu, Nepal, building RAG, LLM and Voice AI systems on AWS.">
-<meta name="keywords" content="Utsav Paudel, Utsab Paudel, Utshab Paudel, Utsav Poudel, Utsab Poudel, Utshab Poudel, Utsav Poudyal, Utsab Poudyal, Utshab Poudyal, ML Engineer Nepal, AI Engineer Nepal, AI Engineer Kathmandu, Machine Learning Engineer Kathmandu, RAG systems, Generative AI, LLM engineer, AWS AI, Voice AI">
-<link rel="canonical" href="https://utsavpaudel.me/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="shortcut icon" href="/favicon.svg">
-<link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text summary for LLMs">
-
-<!-- Open Graph -->
-<meta property="og:title" content="Utsav Paudel — Machine Learning &amp; AI Engineer in Nepal">
-<meta property="og:description" content="ML Engineer specializing in Generative AI, RAG architectures, LLMs, and Voice AI. 2.5+ years building production AI systems on AWS. Kathmandu, Nepal.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://utsavpaudel.me/">
-<meta property="og:site_name" content="Utsav Paudel — Portfolio">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://utsavpaudel.me/assets/mountain-portrait-1200.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Utsav Paudel — Machine Learning Engineer">
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Utsav Paudel — Machine Learning &amp; AI Engineer in Nepal">
-<meta name="twitter:description" content="ML Engineer building Generative AI, RAG & LLM systems on AWS. Kathmandu, Nepal.">
-<meta name="twitter:image" content="https://utsavpaudel.me/assets/mountain-portrait-1200.jpg">
-
-<!-- Additional SEO -->
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="author" content="Utsav Paudel">
-<meta name="geo.region" content="NP-03">
-<meta name="geo.placename" content="Kathmandu">
-<meta name="geo.position" content="27.7172;85.3240">
-<meta name="ICBM" content="27.7172, 85.3240">
-<meta name="theme-color" content="#08090c">
-
-<!-- JSON-LD Structured Data (FAQ text must match the visible #faq section) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://utsavpaudel.me/#person",
-      "name": "Utsav Paudel",
-      "alternateName": [
-        "Utsab Paudel",
-        "Utshab Paudel",
-        "Utsav Poudel",
-        "Utsab Poudel",
-        "Utshab Poudel",
-        "Utsav Poudyal",
-        "Utsab Poudyal",
-        "Utshab Poudyal",
-        "Utsav Paudyal",
-        "Utsab Paudyal",
-        "उत्सव पौडेल"
-      ],
-      "url": "https://utsavpaudel.me/",
-      "image": "https://utsavpaudel.me/assets/utsav-portrait-1200.jpg",
-      "jobTitle": [
-        "Machine Learning Engineer",
-        "AI Engineer"
-      ],
-      "description": "Machine Learning Engineer and AI Engineer in Kathmandu, Nepal, with 2.5+ years of experience in Generative AI, RAG, LLM systems and Voice AI on AWS.",
-      "hasOccupation": [
-        {
-          "@type": "Occupation",
-          "name": "Machine Learning Engineer",
-          "occupationLocation": {
-            "@type": "Country",
-            "name": "Nepal"
-          }
-        },
-        {
-          "@type": "Occupation",
-          "name": "AI Engineer",
-          "occupationLocation": {
-            "@type": "Country",
-            "name": "Nepal"
-          }
-        }
-      ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Leapfrog Technology",
-        "url": "https://www.lftechnology.com"
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utsav Paudel | Machine Learning Engineer &amp; AI Engineer in Nepal</title>
+  <meta name="description" content="Utsav Paudel is a machine learning engineer and AI engineer in Kathmandu, Nepal. Explore his voice AI, search systems and open-source tools.">
+  <meta name="author" content="Utsav Paudel">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="google-site-verification" content="ZEbJYnyFBVUU9wIYWU6xc_Uab5skkKEROT86mVtD4m0">
+  <meta name="theme-color" content="#f8f9fb">
+  <script>
+    // Apply the saved preference before the first paint, even on the offline copy.
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+      document.documentElement.dataset.theme = ['dark','light'].includes(preference)
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="canonical" href="https://utsavpaudel.me/">
+  <link rel="icon" href="favicon.svg?v=20261212" type="image/svg+xml">
+  <link rel="me" href="https://github.com/xafold">
+  <link rel="me" href="https://www.linkedin.com/in/utshabpaudell/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Utsav Paudel">
+  <meta property="og:url" content="https://utsavpaudel.me/">
+  <meta property="og:title" content="Utsav Paudel | Machine Learning &amp; AI Engineer in Nepal">
+  <meta property="og:description" content="Voice AI, search and open-source tools from Kathmandu, Nepal. Explore the Annapurna trail in 3D.">
+  <meta property="og:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <meta property="og:image:alt" content="Utsav Paudel in front of the sunlit peaks of Annapurna, Nepal.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <meta name="twitter:image:alt" content="Utsav Paudel, machine learning and AI engineer, at Annapurna Base Camp in Nepal.">
+  <link rel="preload" as="image" href="assets/utsav.webp" imagesrcset="assets/utsav-small.webp 1050w, assets/utsav.webp 1728w" imagesizes="(max-width: 900px) 125vw, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=20261212">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://utsavpaudel.me/#website",
+        "url": "https://utsavpaudel.me/",
+        "name": "Utsav Paudel",
+        "alternateName": "utsavpaudel.me",
+        "publisher": {"@id":"https://utsavpaudel.me/#person"},
+        "inLanguage": "en"
       },
-      "alumniOf": [
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "Kantipur Engineering College"
-        },
-        {
-          "@type": "Organization",
-          "name": "Fusemachines"
-        },
-        {
-          "@type": "Organization",
-          "name": "E.K. Solutions"
-        }
-      ],
-      "knowsAbout": [
-        "Machine Learning",
-        "Artificial Intelligence",
-        "Generative AI",
-        "Retrieval-Augmented Generation (RAG)",
-        "GraphRAG",
-        "Large Language Models (LLM)",
-        "Voice AI",
-        "Text-to-SQL",
-        "NLP",
-        "AWS Bedrock",
-        "Amazon Nova",
-        "Claude",
-        "PyTorch",
-        "LangChain",
-        "LangGraph",
-        "FastAPI",
-        "Python",
-        "pgvector"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Kathmandu",
-        "addressRegion": "Bagmati",
-        "addressCountry": "NP"
+      {
+        "@type": "ProfilePage",
+        "@id": "https://utsavpaudel.me/#profile",
+        "url": "https://utsavpaudel.me/",
+        "name": "Utsav Paudel | Machine Learning Engineer & AI Engineer in Nepal",
+        "inLanguage": "en",
+        "isPartOf": {"@id":"https://utsavpaudel.me/#website"},
+        "mainEntity": {"@id":"https://utsavpaudel.me/#person"},
+        "primaryImageOfPage": {"@type":"ImageObject","contentUrl":"https://utsavpaudel.me/assets/utsav.webp","width":1728,"height":1738}
       },
-      "nationality": {
-        "@type": "Country",
-        "name": "Nepal"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/utshabpaudell/",
-        "https://github.com/xafold"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://utsavpaudel.me/#website",
-      "url": "https://utsavpaudel.me/",
-      "name": "Utsav Paudel",
-      "alternateName": "Utsav Paudel — Machine Learning Engineer",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://utsavpaudel.me/#person"
+      {
+        "@type": "Person",
+        "@id": "https://utsavpaudel.me/#person",
+        "name": "Utsav Paudel",
+        "givenName": "Utsav",
+        "familyName": "Paudel",
+        "alternateName": ["Utsab Paudel","Utsav Poudel","Utsab Poudel","उत्सव पौडेल","xafold"],
+        "url": "https://utsavpaudel.me/",
+        "image": "https://utsavpaudel.me/assets/utsav.webp",
+        "jobTitle": ["Machine Learning Engineer","AI Engineer"],
+        "description": "Machine learning and AI engineer in Kathmandu, Nepal, building voice agents, retrieval systems and open-source developer tools.",
+        "address": {"@type":"PostalAddress","addressLocality":"Kathmandu","addressRegion":"Bagmati","addressCountry":"NP"},
+        "worksFor": {"@type":"Organization","name":"Leapfrog Technology"},
+        "alumniOf": {"@type":"CollegeOrUniversity","name":"Kantipur Engineering College"},
+        "knowsAbout": ["Machine learning","Generative AI","Voice AI","Retrieval-augmented generation","GraphRAG","Text-to-SQL","Computer vision","Amazon Bedrock"],
+        "sameAs": ["https://github.com/xafold","https://www.linkedin.com/in/utshabpaudell/"]
       }
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://utsavpaudel.me/#profile",
-      "url": "https://utsavpaudel.me/",
-      "name": "Utsav Paudel | Machine Learning Engineer & AI Engineer in Nepal",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://utsavpaudel.me/#website"
-      },
-      "mainEntity": {
-        "@id": "https://utsavpaudel.me/#person"
-      },
-      "dateCreated": "2025-01-01T00:00:00+05:45",
-      "dateModified": "2026-10-10T00:00:00+05:45"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://utsavpaudel.me/#faq",
-      "url": "https://utsavpaudel.me/",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Who is Utsav Paudel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Utsav Paudel is a Machine Learning Engineer and AI Engineer based in Kathmandu, Nepal. He has 2.5+ years of experience building Generative AI systems, RAG pipelines, LLM applications and Voice AI agents, mostly on AWS Bedrock. He works at Leapfrog Technology."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who is a Machine Learning Engineer or AI Engineer in Nepal?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Utsav Paudel is a Machine Learning Engineer and AI Engineer in Kathmandu, Nepal. He builds production LLM systems for fintech and healthcare clients: RAG chatbots, text-to-SQL assistants, GraphRAG systems and voice agents. He is open to consulting and collaboration."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What has Utsav Paudel built?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A visa analytics RAG chatbot on AWS Bedrock and Claude Haiku 4.5. GoLend AI, a text-to-SQL assistant on Amazon Nova Pro and pgvector. A voice agent for patient calls on Amazon Nova Sonic and Twilio that cut scheduling time by 60%. Lender IQ, a GraphRAG system over 10,000+ financial documents. He also maintains two open-source Claude Code tools, cc-explain-this and jev-router."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is Utsav Paudel's tech stack?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Python, PyTorch, LangChain, LangGraph, FastAPI, AWS Bedrock, AWS Lambda, Claude, Amazon Nova, GPT, Gemini, PostgreSQL with pgvector, and Neo4j."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where did Utsav Paudel study and work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "He has a Bachelor in Computer Engineering from Kantipur Engineering College, Kathmandu (2017–2022). He worked at E.K. Solutions and Fusemachines before he joined Leapfrog Technology in May 2025."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I contact or hire Utsav Paudel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use the contact section on this page, or send a message on LinkedIn (linkedin.com/in/utshabpaudell). He is open to consulting and collaboration on LLM, RAG and voice AI projects."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-
-<link rel="me" href="https://www.linkedin.com/in/utshabpaudell/">
-<link rel="me" href="https://github.com/xafold">
-
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"></noscript>
-
-<link rel="stylesheet" href="./style.css?v=2026-10-10c">
-<script>document.documentElement.classList.add('js');</script>
-<script src="./main.js?v=2026-10-10c" defer></script>
+    ]
+  }
+  </script>
+  <script defer src="main.js?v=20261212"></script>
+  <script defer src="cloud.js"></script>
 </head>
-<body>
-
-<a class="skip" href="#work">Skip to selected work</a>
-<div class="progress" aria-hidden="true"></div>
-
-<!-- ======================= NAV ======================= -->
-<header class="nav">
-  <div class="nav-row">
-    <a class="brand" href="#top" aria-label="Utsav Paudel, back to top">
-      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
-        <defs><linearGradient id="logoFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".35"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>
-        <rect class="logo-box" x=".5" y=".5" width="39" height="39" rx="10"/>
-        <path d="M5 31 L13.5 18 L18.5 24 L26 9 L35 31 Z" fill="url(#logoFill)"/>
-        <path class="logo-skip" d="M13.5 18 L26 9"/>
-        <path class="logo-ridge" d="M5 31 L13.5 18 L18.5 24 L26 9 L35 31"/>
-        <path class="logo-pass" pathLength="1" d="M5 31 L13.5 18 L18.5 24 L26 9"/>
-        <circle class="logo-node" cx="13.5" cy="18" r="2.2"/><circle class="logo-node" cx="18.5" cy="24" r="2.2"/>
-        <circle class="logo-halo" cx="26" cy="9" r="4.6"/><circle class="logo-top" cx="26" cy="9" r="2.8"/>
-      </svg>
-      <span class="brand-name">Utsav Paudel</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#career">Log</a>
-      <a href="#toolkit">Stack</a>
-      <a href="#about">About</a>
-      <a class="nav-cta" href="#contact">Contact</a>
-    </nav>
-  </div>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 1.5h16c1.6 0 2.5.8 2.5 2.5v16c0 1.6-.9 2.5-2.5 2.5H4c-1.6 0-2.5-.9-2.5-2.5V4c0-1.7.9-2.5 2.5-2.5ZM5 9.5V19h3V9.5Zm1.5-4.9a1.75 1.75 0 1 0 .001 3.5 1.75 1.75 0 0 0 0-3.5ZM10 19h3v-5c0-2.8 3.5-2.9 3.5 0v5h3v-5.6c0-5-4.7-4.9-6.5-2.8V9.5h-3Z"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1a2.4 2.4 0 0 1 .7-1.5c-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 .98-.3 3.2 1.2a11.4 11.4 0 0 1 5.8 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.6.3 2.8.2 3.1.7.8 1.1 1.9 1.1 3.1 0 4.3-2.6 5.3-5.2 5.6.4.4.8 1.1.8 2.1v3.2c0 .3.2.7.8.6A11.4 11.4 0 0 0 12 .9Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19.7 10c0 5-7.7 12-7.7 12S4.3 15 4.3 10a7.7 7.7 0 1 1 15.4 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M12 2h.1M7 4.8h.1M17 4.8h.1M2.5 7.5h.1M12 7.5h.1M21.5 7.5h.1M7 10h.1M17 10h.1M2.5 13h.1M12 13h.1M21.5 13h.1M7 16h.1M17 16h.1M2.5 18.5h.1M12 18.5h.1M21.5 18.5h.1M7 21h.1M17 21h.1" stroke-width="2.7"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 19 5-5 2.5 2.5 5-6 5 6"/></symbol>
+  <symbol id="mountains" viewBox="0 0 24 24"><path d="m1.5 19 7-12 3.5 6 4-8 7 14Zm7 0 4-7"/></symbol>
+</svg>
+<a href="#work" class="skip">Skip to projects</a>
+<header class="mast">
+  <a class="mark" href="#top" aria-label="Utsav Paudel, home"><img src="favicon.svg?v=20261212" alt="" width="54" height="38"></a>
+  <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true"></span></button>
+  <nav id="menu" aria-label="Main">
+    <a href="#work">Work</a><a href="#career">Experience</a><a href="#about">About</a>
+    <a href="#contact">Contact <svg class="icon"><use href="#up-right"/></svg></a>
+  </nav>
+  <button type="button" id="theme-toggle" class="js" aria-label="Dark mode" aria-pressed="false">
+    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  </button>
 </header>
-
-<main id="top">
-
-<!-- ======================= HERO: latent space ======================= -->
-<section class="hero">
-  <canvas class="latent" id="latent" aria-hidden="true"></canvas>
-  <div class="hud mono" aria-hidden="true">
-    <span>latent space · 900 vectors · pca 768→3</span>
-    <span id="hud-q">q → retrieval · top-6 · cos 0.91</span>
-  </div>
-
-  <div class="wrap hero-inner">
-    <p class="eyebrow mono rise" style="--d:0"><span class="live-dot"></span>ML Engineer @ Leapfrog Technology<span class="where"> · Kathmandu, Nepal</span></p>
-    <h1 class="hero-h">
-      <span class="hero-name rise" style="--d:1">Utsav Paudel</span>
-      <span class="hero-role rise" style="--d:2">Machine Learning <em>&amp; AI</em> Engineer</span>
-    </h1>
-    <p class="typer mono rise" style="--d:3">
-      <span class="sr-only">Building RAG pipelines, voice agents, text-to-SQL engines and GraphRAG systems.</span>
-      <span aria-hidden="true"><span class="prompt">&gt;</span> building <b id="typed">RAG pipelines</b><i class="caret"></i></span>
-    </p>
-    <p class="hero-lede rise" style="--d:4">I've spent the last 2.5 years putting LLM systems into production, mostly on AWS Bedrock. Lately that means chatbots that cite their sources and voice agents that pick up the phone.</p>
-    <div class="hero-cta rise" style="--d:5">
-      <a class="btn btn-solid" href="#work">See the work <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="./assets/Utsav_Paudel_Resume.pdf" download>Download CV</a>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <figure class="scene" aria-label="Photographs from the Annapurna trek">
+      <div class="photos">
+        <img src="assets/utsav.webp" srcset="assets/utsav-small.webp 1050w, assets/utsav.webp 1728w" sizes="(max-width: 900px) 125vw, 100vw" width="1728" height="1738" class="active" fetchpriority="high" data-photo="utsav" data-place="Annapurna Base Camp" alt="Utsav Paudel in a black jacket and sunglasses below the sunlit peaks at Annapurna Base Camp, Nepal.">
+        <img src="assets/valley.webp" width="1013" height="1800" data-photo="valley" data-place="Annapurna Sanctuary" alt="Utsav facing the mountains in the snowy valley." loading="lazy" fetchpriority="low" aria-hidden="true">
+        <img src="assets/peak.webp" width="1313" height="1750" data-photo="peak" data-place="Annapurna trail" alt="Clouds lifting from the snow above the trail." loading="lazy" fetchpriority="low" aria-hidden="true">
+        <img src="assets/sunset.webp" width="1750" height="1313" data-photo="sunset" data-place="Machhapuchhre" alt="The last light on Machhapuchhre above a bank of clouds." loading="lazy" fetchpriority="low" aria-hidden="true">
+      </div>
+      <canvas id="cloud" aria-label="Drag the point cloud or use the arrow keys to change the viewing angle." tabindex="-1"></canvas>
+      <canvas id="edge" aria-hidden="true"></canvas>
+      <div class="switch js" role="group" aria-label="View the photograph or its estimated depth">
+        <button id="flat" aria-pressed="true"><svg class="icon"><use href="#camera"/></svg>Photo</button>
+        <button id="depth" aria-pressed="false"><svg class="icon"><use href="#dots"/></svg>Point cloud</button>
+      </div>
+      <figcaption>
+        <span class="place"><svg class="icon"><use href="#mountains"/></svg><span id="caption" aria-live="polite">Annapurna Base Camp</span></span>
+        <div class="arrows js"><button id="prev" aria-label="Previous photo"><svg class="icon back"><use href="#arrow"/></svg></button>
+        <button id="next" aria-label="Next photo"><svg class="icon"><use href="#arrow"/></svg></button></div>
+      </figcaption>
+      <span role="status" class="drag"></span>
+    </figure>
+    <div class="introduction">
+      <h1 id="name">Utsav <br>Paudel<span aria-hidden="true" class="stop">.</span></h1>
+      <p class="role">Machine Learning &amp; AI Engineer</p>
+      <p class="summary">I build real-time voice agents, retrieval systems and open-source tools for developers.</p>
+      <div class="actions">
+        <a class="primary" href="#work">View my work <svg class="icon down"><use href="#arrow"/></svg></a>
+        <a class="download" href="assets/Utsav_Paudel_Resume.pdf?v=20261212" download="Utsav_Paudel_Resume.pdf"><svg class="icon"><use href="#download"/></svg>Download CV</a>
+      </div>
     </div>
-  </div>
-
-  <div class="wrap">
-    <dl class="stats rise" style="--d:6">
-      <div><dt>Years in production AI</dt><dd><b data-to="2.5" data-dec="1">2.5</b><span>+</span></dd></div>
-      <div><dt>Documents in RAG &amp; GraphRAG</dt><dd><b data-to="10">10</b><span>k+</span></dd></div>
-      <div><dt>LLM extraction accuracy</dt><dd><b data-to="95">95</b><span>%</span></dd></div>
-      <div><dt>Less scheduling overhead</dt><dd><b data-to="60">60</b><span>%</span></dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ======================= WORK ======================= -->
-<section class="sec" id="work">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="kicker mono reveal"><span>01</span>Selected work</p>
-      <h2 class="reveal d1">Some things I've shipped <em>at work.</em></h2>
-      <p class="sec-sub reveal d2">Each panel replays what happens inside the system, step by step. The steps follow the real pipelines, but the questions and data are made up.</p>
-    </header>
-
-    <!-- 01 - RAG -->
-    <article class="project">
-      <div class="p-info reveal">
-        <p class="p-meta mono"><span class="p-num">01</span><span>Visas · Global staffing</span><span>2025 · Leapfrog</span></p>
-        <h3>Visa analytics chatbot</h3>
-        <p class="p-blurb">A RAG chatbot on AWS Bedrock and Claude Haiku 4.5 that answers visa questions for a global staffing team. The model never writes a link itself. It cites short IDs like [1], and once the answer is done, an <b>ID-mapping step</b> swaps each ID for the source URL stored in that chunk's metadata. So it can't make one up.</p>
-        <dl class="p-facts mono">
-          <div><dt>Role</dt><dd>Lead ML Engineer</dd></div>
-          <div><dt>Status</dt><dd>In production</dd></div>
-        </dl>
-        <ul class="chips mono"><li>AWS Bedrock</li><li>Claude Haiku 4.5</li><li>RAG</li><li>Python</li><li>FastAPI</li></ul>
+    <div class="signatures">
+      <span class="home"><svg class="icon"><use href="#pin"/></svg>Kathmandu, Nepal <time id="now" aria-label="Local time in Kathmandu"></time></span>
+      <div class="socials">
+        <a href="https://github.com/xafold" aria-label="GitHub"><svg class="icon"><use href="#git"/></svg></a>
+        <a href="https://www.linkedin.com/in/utshabpaudell/" aria-label="LinkedIn"><svg class="icon"><use href="#in"/></svg></a>
+        <a href="mailto:paudelutsav3@gmail.com" aria-label="Email Utsav"><svg class="icon"><use href="#mail"/></svg></a>
       </div>
-      <div class="viz reveal d1" data-scene="rag" aria-hidden="true">
-        <div class="viz-bar mono"><span class="viz-dots"><i></i><i></i><i></i></span><span class="viz-title">visa-analytics / rag.run</span><span class="viz-status" data-status>done · 3 sources linked</span></div>
-        <div class="viz-body">
-          <p class="ask"><span class="tag mono">Q</span><span data-q>What does an H-1B visa require?</span></p>
-          <ol class="stages mono" data-stages>
-            <li class="done">retrieve</li><li class="done">re-rank</li><li class="done">generate</li><li class="done">cite-map</li>
-          </ol>
-          <ul class="chunks mono" data-chunks>
-            <li class="cited"><span class="cid">1</span><span class="src">uscis_h1b_overview · §2</span><span class="bar"><i style="--w:.93"></i></span><span class="sc">0.93</span></li>
-            <li class="cited"><span class="cid">2</span><span class="src">dol_lca_guide · §1</span><span class="bar"><i style="--w:.88"></i></span><span class="sc">0.88</span></li>
-            <li class="cited"><span class="cid">3</span><span class="src">h1b_cap_season · §3</span><span class="bar"><i style="--w:.81"></i></span><span class="sc">0.81</span></li>
-            <li class="drop"><span class="cid"></span><span class="src">l1_visa_overview · §2</span><span class="bar"><i style="--w:.34"></i></span><span class="sc">0.34</span></li>
-            <li class="drop"><span class="cid"></span><span class="src">o1_visa_faq · §4</span><span class="bar"><i style="--w:.21"></i></span><span class="sc">0.21</span></li>
-          </ul>
-          <p class="answer" data-a data-lock>An H-1B needs a job offer in a specialty occupation<sup>1</sup> and a certified Labor Condition Application from the employer<sup>2</sup>. Most new petitions also go through the annual cap lottery<sup>3</sup>.</p>
-          <ol class="refs mono" data-refs data-lock>
-            <li><b>1</b><span>uscis.gov/…/h-1b-specialty-occupations</span></li>
-            <li><b>2</b><span>dol.gov/…/lca</span></li>
-            <li><b>3</b><span>uscis.gov/…/h-1b-cap-season</span></li>
-          </ol>
-        </div>
-      </div>
-    </article>
+    </div>
+  </section>
 
-    <!-- 02 - Text-to-SQL -->
-    <article class="project flip">
-      <div class="p-info reveal">
-        <p class="p-meta mono"><span class="p-num">02</span><span>Fintech · Lending</span><span>2025 · Leapfrog</span></p>
-        <h3>GoLend AI assistant</h3>
-        <p class="p-blurb">Loan officers ask questions in plain English and get the answer in plain English. Amazon Nova Pro writes a read-only SQL query, runs it, and explains the result. To find the right tables it mixes <b>BM25 with pgvector search</b> (IVFFlat and HNSW indexes) and MMR re-ranking, with AWS Guardrails on top.</p>
-        <dl class="p-facts mono">
-          <div><dt>Role</dt><dd>ML Engineer</dd></div>
-          <div><dt>Impact</dt><dd>50% faster queries</dd></div>
-        </dl>
-        <ul class="chips mono"><li>Nova Pro</li><li>pgvector</li><li>BM25</li><li>HNSW</li><li>PostgreSQL</li></ul>
-      </div>
-      <div class="viz reveal d1" data-scene="sql" aria-hidden="true">
-        <div class="viz-bar mono"><span class="viz-dots"><i></i><i></i><i></i></span><span class="viz-title">golend / nl→sql</span><span class="viz-status" data-status>answered · 4 rows · 38 ms</span></div>
-        <div class="viz-body">
-          <p class="ask"><span class="tag mono">Q</span><span data-q>Which applicants missed their third installment?</span></p>
-          <ul class="schema mono" data-schema>
-            <li class="on">applicants</li><li class="on">loans</li><li class="on">installments</li><li>branches</li><li>payments</li><li>officers</li>
-          </ul>
-          <pre class="code mono" data-sql data-lock><span class="k">SELECT</span> a.id, l.amount, i.due_at
-<span class="k">FROM</span> applicants a
-<span class="k">JOIN</span> loans l <span class="k">ON</span> l.applicant_id = a.id
-<span class="k">JOIN</span> installments i <span class="k">ON</span> i.loan_id = l.id
-<span class="k">WHERE</span> i.seq = <span class="s">3</span> <span class="k">AND</span> i.paid_at <span class="k">IS</span> <span class="k">NULL</span>
-<span class="k">ORDER</span> <span class="k">BY</span> i.due_at <span class="k">DESC</span>
-<span class="k">LIMIT</span> <span class="s">50</span>;</pre>
-          <p class="answer" data-a data-lock>Four applicants missed their third installment. The latest is APL-2291, with 420,000 due on 14 Aug 2025. The other three are APL-1873, APL-3310 and APL-0954.</p>
-        </div>
-      </div>
-    </article>
+  <section id="work" class="work" aria-labelledby="projects">
+    <div class="cases">
+      <h2 id="projects">Selected work</h2>
+      <details name="case" open>
+        <summary>Voice AI</summary>
+        <p>A patient calls to book an appointment. The agent needs to listen and respond while the call is still in progress.</p>
+        <p>I built a stream manager that connects Twilio calls to Amazon Nova Sonic. The team cut scheduling overhead by 60%.</p>
+      </details>
+      <details name="case">
+        <summary>Visa Analytics</summary>
+        <p>When someone asks about a visa rule, they need the source as much as the answer.</p>
+        <p>I built a retrieval-augmented generation (RAG) system with Amazon Bedrock and Claude Haiku 4.5. It filters documents by country and gets each citation URL directly from the source.</p>
+      </details>
+      <details name="case">
+        <summary>GoLend AI</summary>
+        <p>A portfolio manager can ask a question in English. GoLend uses Amazon Nova Pro to translate it into a read-only PostgreSQL query.</p>
+        <p>I paired keyword search with pgvector so people can also find deals by description, even when the wording differs.</p>
+      </details>
+      <details name="case">
+        <summary>Lender IQ</summary>
+        <p>Financial records often describe the same borrower across several documents. I linked the entities and their relationships in a Neo4j graph.</p>
+        <p>The GraphRAG system covered more than 10,000 documents. Optimizing retrieval cut query response times in half.</p>
+      </details>
+      <details name="case">
+        <summary>LANE</summary>
+        <p>When a team approves a specification, what happens if someone edits it before the coding agent starts?</p>
+        <p>I built a TypeScript CLI and dashboard that tie approval to a document’s SHA-256 hash. Each edit requires a fresh review.</p>
+      </details>
+      <a class="text-link" href="#open-source">Explore open source <svg class="icon down"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="plot" aria-hidden="true"><canvas id="drawing"></canvas></div>
+  </section>
 
-    <!-- 03 - Voice -->
-    <article class="project">
-      <div class="p-info reveal">
-        <p class="p-meta mono"><span class="p-num">03</span><span>Healthcare · Voice</span><span>2025 · Leapfrog</span></p>
-        <h3>Voice agent for patient calls</h3>
-        <p class="p-blurb">When a patient calls to move a follow-up, this agent answers, checks their insurance and books a new time. It runs on Amazon Nova Sonic and Twilio. Behind it, referral documents go through Textract and Nova Pro and end up in OpenEMR. Staff now spend <b>60% less time on scheduling.</b></p>
-        <dl class="p-facts mono">
-          <div><dt>Role</dt><dd>ML Engineer</dd></div>
-          <div><dt>Impact</dt><dd>60% less overhead</dd></div>
-        </dl>
-        <ul class="chips mono"><li>Nova Sonic</li><li>Twilio</li><li>Textract</li><li>OpenEMR</li><li>AWS Lambda</li></ul>
+  <section class="source" id="open-source" aria-labelledby="open-title">
+    <div class="feature">
+      <h2 id="open-title">Open source</h2>
+      <div class="demo">
+        <video width="908" height="686" controls playsinline preload="none" loading="lazy" poster="assets/attention.jpg" aria-label="Unfold narrated demonstration of one self-attention head">
+          <source src="assets/attention.mp4" type="video/mp4">
+          <a href="assets/attention.mp4">Watch the attention demo</a>
+        </video>
       </div>
-      <div class="viz reveal d1" data-scene="voice" aria-hidden="true">
-        <div class="viz-bar mono"><span class="viz-dots"><i></i><i></i><i></i></span><span class="viz-title">patient-line / call</span><span class="viz-status" data-status>ended · 00:31 · booked</span></div>
-        <div class="viz-body">
-          <canvas class="wave" data-wave></canvas>
-          <ol class="lines" data-lines data-lock>
-            <li class="agent"><b class="mono">agent</b><span>Thanks for calling. How can I help today?</span></li>
-            <li class="caller"><b class="mono">caller</b><span>Hi, I need to move my follow-up. My daughter is sick.</span></li>
-            <li class="agent"><b class="mono">agent</b><span>Sorry to hear that. Dr. Mehta has Thursday at 10 or Friday at 2. Which works?</span></li>
-            <li class="caller"><b class="mono">caller</b><span>Friday at 2, please.</span></li>
-            <li class="agent"><b class="mono">agent</b><span>Booked. I'll text the confirmation to the number on file.</span></li>
-          </ol>
-          <div class="agent-run">
-            <div class="tools mono" data-tools data-lock>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>verify_patient(caller_id)</p><p class="cc-out">⎿ P-4471 · insurance active</p></div>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>find_slots(dr_mehta, 3d)</p><p class="cc-out">⎿ Thu 10:00 · Fri 14:00</p></div>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>book(openemr, Fri 14:00)</p><p class="cc-out">⎿ appt A-2093 confirmed</p></div>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>calendar.add(dr_mehta)</p><p class="cc-out">⎿ added Fri 14:00 · freed Wed 11:00</p></div>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>send_sms(•••0193)</p><p class="cc-out">⎿ confirmation delivered</p></div>
-            </div>
-            <div class="cal mono" data-cal>
-              <p class="cal-h"><span>dr. mehta</span><span>this week</span></p>
-              <p class="cal-days"><span>Wed</span><span>Thu</span><span>Fri</span></p>
-              <div class="cal-grid">
-                <b style="--h:9">9</b><b style="--h:11">11</b><b style="--h:13">13</b><b style="--h:15">15</b>
-                <i class="ev busy" style="--d:0;--h:9;--n:2"></i><i class="ev old gone" data-ev="old" style="--d:0;--h:11">P-4471</i><i class="ev busy" style="--d:0;--h:12;--n:4"></i>
-                <i class="ev busy" style="--d:1;--h:9"></i><i class="ev free" data-ev="free" style="--d:1;--h:10">free</i><i class="ev busy" style="--d:1;--h:11;--n:5"></i>
-                <i class="ev busy" style="--d:2;--h:9;--n:5"></i><i class="ev free" data-ev="free" style="--d:2;--h:14">free</i><i class="ev new on" data-ev="new" style="--d:2;--h:14">P-4471</i><i class="ev busy" style="--d:2;--h:15"></i>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="demo-copy">
+        <h3>Unfold</h3>
+        <p>What changes inside a transformer when you change one number? I made a Claude Code skill that turns ideas like this into interactive explanations.</p>
+        <p>Try changing the values for “sat” in the attention demo. You can follow the result through every calculation.</p>
+        <div class="actions"><a href="https://xafold.github.io/unfold/examples/attention-head/attention-head.html" class="primary">Try the demo <svg class="icon"><use href="#up-right"/></svg></a>
+          <a href="https://github.com/xafold/unfold" class="text-link"><svg class="icon"><use href="#git"/></svg>Code</a></div>
       </div>
-    </article>
-
-    <!-- 04 - GraphRAG -->
-    <article class="project flip">
-      <div class="p-info reveal">
-        <p class="p-meta mono"><span class="p-num">04</span><span>Fintech · Analytics</span><span>2024 · Fusemachines</span></p>
-        <h3>Lender IQ (GraphRAG)</h3>
-        <p class="p-blurb">Plain vector search struggles with questions like "which guarantors co-sign loans in three or more portfolios?" because the answer is spread over many files. We used LLMs to pull entities and relationships out of <b>10,000+ financial documents</b> into Neo4j, then answered by walking the graph. Accuracy went up 40%.</p>
-        <dl class="p-facts mono">
-          <div><dt>Role</dt><dd>ML Engineer</dd></div>
-          <div><dt>Impact</dt><dd>40% accuracy lift</dd></div>
-        </dl>
-        <ul class="chips mono"><li>Neo4j</li><li>GraphRAG</li><li>LangChain</li><li>FastAPI</li><li>GPT</li></ul>
-      </div>
-      <div class="viz reveal d1" data-scene="graph" aria-hidden="true">
-        <div class="viz-bar mono"><span class="viz-dots"><i></i><i></i><i></i></span><span class="viz-title">lender-iq / graphrag.query</span><span class="viz-status" data-status>done · 1 match · 6 edges</span></div>
-        <div class="viz-body">
-          <p class="ask"><span class="tag mono">Q</span><span data-q>Which guarantors co-sign loans across 3+ portfolios?</span></p>
-          <p class="cypher mono" data-cypher>MATCH (g:Guarantor)-[:CO_SIGNS]→(:Loan)-[:IN]→(p:Portfolio) WITH g, count(DISTINCT p) AS n WHERE n ≥ 3</p>
-          <canvas class="graph" data-graph></canvas>
-          <div class="g-foot mono">
-            <span class="legend">A applicant · G guarantor · L loan · P portfolio</span>
-          </div>
-          <p class="answer" data-a data-lock>G-17 is the only guarantor who co-signs loans in three or more portfolios. Its loans L-204, L-118 and L-152 are in P-retail, P-sme and P-agri.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- Personal projects -->
-    <header class="side-head reveal">
-      <p class="kicker mono"><span>+</span>Side projects</p>
-      <h3>Two open-source tools for <em>Claude Code.</em></h3>
-    </header>
-
-    <div class="side-grid">
-      <article class="side reveal">
-        <div class="viz" data-scene="explain" aria-hidden="true">
-          <div class="viz-bar mono"><span class="viz-dots"><i></i><i></i><i></i></span><span class="viz-title">claude code · ~/auth-service</span><span class="viz-status" data-status>5 steps · 1 failed · 1 risky</span></div>
-          <div class="cc">
-            <div class="cc-term mono" data-term data-lock>
-              <p class="cc-prompt">&gt; Make sessions last 30 minutes.</p>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>Bash(grep -rl "SESSION_TTL" src)</p><p class="cc-out">⎿ src/auth/session.ts</p></div>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>Update(src/auth/session.ts)</p><p class="cc-out"><span class="del">- TTL = 15 * 60</span><span class="add">+ TTL = 30 * 60</span></p></div>
-              <div class="cc-step bad"><p class="cc-call"><i>⏺</i>Bash(npm test)</p><p class="cc-out">⎿ 2 failed, 41 passed</p></div>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>Update(test/session.test.ts)</p><p class="cc-out">⎿ updated 2 lines</p></div>
-              <div class="cc-step ok"><p class="cc-call"><i>⏺</i>Bash(git push origin main)</p><p class="cc-out">⎿ main → main</p></div>
-            </div>
-            <div class="cc-pane">
-              <p class="cc-pane-h mono"><span>explain this</span><span>plugin</span></p>
-              <ol class="steps" data-steps data-lock>
-                <li class="ok"><p class="mono"><i>✓</i><b>Bash</b></p><span>Searches the code for every file that sets the session timeout.</span></li>
-                <li class="ok"><p class="mono"><i>✓</i><b>Edit</b></p><span>Changes the session timeout from 15 to 30 minutes.</span></li>
-                <li class="bad"><p class="mono"><i>✗</i><b>Bash</b><em class="lbl-fail">failed</em></p><span>Two tests fail because the test clock still expects 15 minutes.</span></li>
-                <li class="ok"><p class="mono"><i>✓</i><b>Edit</b></p><span>Updates the two tests to expect the new 30-minute timeout.</span></li>
-                <li class="ok"><p class="mono"><i>✓</i><b>Bash</b><em class="lbl-risk">risky</em></p><span>Sends your commits to the shared main branch, where others will see them.</span></li>
-              </ol>
-            </div>
-          </div>
-        </div>
-        <div class="side-info">
-          <h4><a href="https://github.com/xafold/cc-explain-this" target="_blank" rel="noopener">cc-explain-this <span aria-hidden="true">↗</span></a></h4>
-          <p>Claude Code moves fast, and some of its shell commands are hard to read at a glance. This plugin adds a side pane that explains each step in one plain sentence. It flags risky steps (deletes, pushes, installs) and says why a step failed. The explanation is written after the step is done, so Claude doesn't slow down.</p>
-          <ul class="chips mono"><li>TypeScript</li><li>Claude Code plugin</li><li>Claude Haiku</li><li>MIT</li></ul>
-        </div>
+    </div>
+    <div class="repos">
+      <a href="https://github.com/xafold/SpotLite"><h3>SpotLite</h3><p>Search local files by what’s in a photo, PDF page or video frame.</p><svg class="icon"><use href="#up-right"/></svg></a>
+      <a href="https://github.com/xafold/cc-explain-this"><h3>cc-explain-this</h3><p>Read a plain English explanation of each step Claude Code takes.</p><svg class="icon"><use href="#up-right"/></svg></a>
+      <a href="https://github.com/xafold/jev-router"><h3>jev-router</h3><p>Choose a Claude model for each message while accounting for prompt cache reuse.</p><svg class="icon"><use href="#up-right"/></svg></a>
+    </div>
+  </section>
+  <div class="story">
+    <section id="career" class="career" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <article>
+        <h3>Leapfrog Technology</h3><p class="position">Machine Learning Engineer</p><small>May 2025 – Present</small>
+        <p>At the AI Center of Excellence, I build voice agents and search tools for healthcare and finance. I also help design courses for engineers learning to build with AI.</p>
       </article>
-
-      <article class="side reveal d1">
-        <div class="viz" data-scene="router" aria-hidden="true">
-          <div class="viz-bar mono"><span class="viz-dots"><i></i><i></i><i></i></span><span class="viz-title">jev-router / proxy</span><span class="viz-status" data-status>→ Opus 5.5 · high · jev 0.4 s</span></div>
-          <div class="viz-body">
-            <p class="ask"><span class="tag mono">❯</span><span data-q>Rotate the prod DB password and migrate the schema.</span></p>
-            <ul class="signals mono" data-signals><li>type: implement</li><li>security ✓</li><li>irreversible ✓</li></ul>
-            <ol class="lanes mono" data-lanes>
-              <li><b>Haiku 4.5</b><span class="eff"><i></i><i></i><i></i><i></i><i></i></span><em></em></li>
-              <li><b>Sonnet 5</b><span class="eff"><i></i><i></i><i></i><i></i><i></i></span><em></em></li>
-              <li class="pick"><b>Opus 5.5</b><span class="eff"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><em>high</em></li>
-            </ol>
-            <p class="rule mono" data-rule>security or irreversible work → at least Opus</p>
-          </div>
-        </div>
-        <div class="side-info">
-          <h4><a href="https://github.com/xafold/jev-router" target="_blank" rel="noopener">jev-router <span aria-hidden="true">↗</span></a></h4>
-          <p>A small Rust proxy that picks the model and effort level for each message you send to Claude Code. Quick questions go to Haiku, everyday work to Sonnet, and hard or risky work to Opus. It also watches the prompt cache, so it won't switch models mid-conversation when that would cost more than it saves.</p>
-          <ul class="chips mono"><li>Rust</li><li>LLM routing</li><li>Prompt caching</li><li>Claude Code</li></ul>
-        </div>
+      <article>
+        <h3>Fusemachines</h3><p class="position">Associate ML Engineer</p><small>Sep 2024 – May 2025</small>
+        <p>I worked on document retrieval and extraction for Lender IQ. Our pipelines reached 95% accuracy when extracting structured data.</p>
       </article>
-    </div>
+      <article>
+        <h3>E.K. Solutions</h3><p class="position">ML Engineer Trainee, then Associate ML Engineer</p><small>Oct 2023 – Jun 2024</small>
+        <p>I built models and APIs that served over 1,000 requests a day. I also tuned transformer inference to use 20% less memory.</p>
+      </article>
+      <details id="toolkit"><summary>Tools I use</summary>
+        <p>Python, TypeScript, Rust, SQL and C++ for model and application code.</p>
+        <p>PyTorch, LangGraph, Strands Agents and Amazon Bedrock for models and agents. FastAPI, PostgreSQL, Neo4j and Docker for serving and storage.</p>
+      </details>
+      <a class="download" href="assets/Utsav_Paudel_Resume.pdf?v=20261212" download="Utsav_Paudel_Resume.pdf"><svg class="icon"><use href="#download"/></svg>Download CV</a>
+    </section>
+    <figure class="scenery">
+      <img src="assets/valley.webp" width="1013" height="1800" loading="lazy" alt="Utsav looking toward the snowy valley on the Annapurna trail.">
+      <img src="assets/sunset.webp" width="1750" height="1313" loading="lazy" alt="Orange evening light on Machhapuchhre." class="evening">
+    </figure>
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <p>I’m Utsav Paudel, a machine learning engineer based in Kathmandu, Nepal. I like showing people how a model came up with its answer.</p>
+      <p>My final project at Kantipur Engineering College was a face mask detector. I studied computer engineering there from 2017 to 2022.</p>
+      <p>As an AI engineer at Leapfrog Technology, I build voice and search systems and help teach generative AI to other engineers. I became an AWS Certified AI Practitioner in March 2026.</p>
+      <p>When I’m away from the keyboard, I head for the mountains. I brought a little of the Annapurna trek back to this page.</p>
+      <details>
+        <summary>My name in Nepali</summary>
+        <p>My name is <span lang="ne">उत्सव पौडेल</span>. I spell it Utsav Paudel in English. You might also see Utsab Paudel, Utsav Poudel or Utsab Poudel.</p>
+        <p>On GitHub, I’m <a href="https://github.com/xafold">xafold</a>.</p>
+      </details>
+      <details id="behind"><summary>How the photos work</summary>
+        <p>I used <a href="https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf">Depth Anything V2 Small</a> to estimate how far each part of a photo is from the camera. Your browser draws the pixels as points in 3D.</p>
+        <p><a href="#top" id="try-depth">Open the point cloud</a> and drag to see the jacket move against the mountain. The depth is an estimate from one photo, so you’ll see gaps around the edges.</p>
+      </details>
+    </section>
   </div>
-</section>
-
-<!-- ======================= CAREER: training log ======================= -->
-<section class="sec" id="career">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="kicker mono reveal"><span>02</span>Training log</p>
-      <h2 class="reveal d1">Where I've worked <em>so far.</em></h2>
-      <p class="sec-sub reveal d2">Plotted as a loss curve, because I couldn't help it. Every new job bumps it up a little before it settles.</p>
-    </header>
-
-    <div class="log">
-      <figure class="curve reveal">
-        <figcaption class="mono"><span>train/loss</span><span class="run"><i></i>run: career · still training</span></figcaption>
-        <svg viewBox="-24 0 448 252" role="img" aria-label="A loss curve from October 2023 to today. It goes down over time, with small spikes when a new role starts.">
-          <defs><linearGradient id="lossGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".22"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>
-          <g class="grid">
-            <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="180" x2="400" y2="180"/>
-            <line class="axis" x1="0" y1="226" x2="400" y2="226"/>
-          </g>
-          <g class="epochs-m">
-            <line x1="0" y1="20" x2="0" y2="226"/><line x1="33" y1="20" x2="33" y2="226"/><line x1="122" y1="20" x2="122" y2="226"/><line x1="211" y1="20" x2="211" y2="226"/>
-            <text x="3" y="16">e1</text><text x="36" y="16">e2</text><text x="125" y="16">e3</text><text x="214" y="16">e4</text>
-          </g>
-          <g class="ticks">
-            <text x="0" y="242">2023</text><text x="33" y="242">2024</text><text x="166" y="242">2025</text><text x="300" y="242">2026</text>
-          </g>
-          <path class="loss-fill" d="M0 41 L8 39.6 L16 58.7 L24 69.6 L32 72.4 L40 83.5 L48 94 L56 96.8 L64 104 L72 113 L80 117.7 L88 124.1 L96 127.9 L104 138.4 L112 141.9 L120 143.4 L128 137.7 L136 147 L144 155.5 L152 160.7 L160 160.4 L168 164.3 L176 172.1 L184 171.9 L192 171.6 L200 175.5 L208 170 L216 172.4 L224 172.3 L232 182.2 L240 186.9 L248 188.6 L256 187.4 L264 191.3 L272 193.5 L280 193.9 L288 194.4 L296 196 L304 194.1 L312 196.7 L320 196.8 L328 197.1 L336 201 L344 200.8 L352 200.4 L360 201.2 L368 202.1 L376 203.3 L384 201.5 L392 204.7 L400 204.1 L400 226 L0 226 Z"/>
-          <path class="loss" pathLength="1" d="M0 41 L8 39.6 L16 58.7 L24 69.6 L32 72.4 L40 83.5 L48 94 L56 96.8 L64 104 L72 113 L80 117.7 L88 124.1 L96 127.9 L104 138.4 L112 141.9 L120 143.4 L128 137.7 L136 147 L144 155.5 L152 160.7 L160 160.4 L168 164.3 L176 172.1 L184 171.9 L192 171.6 L200 175.5 L208 170 L216 172.4 L224 172.3 L232 182.2 L240 186.9 L248 188.6 L256 187.4 L264 191.3 L272 193.5 L280 193.9 L288 194.4 L296 196 L304 194.1 L312 196.7 L320 196.8 L328 197.1 L336 201 L344 200.8 L352 200.4 L360 201.2 L368 202.1 L376 203.3 L384 201.5 L392 204.7 L400 204.1"/>
-          <circle class="now-ring" cx="400" cy="204.1" r="7"/>
-          <circle class="now" cx="400" cy="204.1" r="3.2"/>
-        </svg>
-      </figure>
-
-      <ol class="epochs">
-        <li class="epoch now reveal">
-          <p class="ep-when mono"><span class="ep-tag">epoch 04</span>May 2025 – present</p>
-          <h3>Machine Learning Engineer</h3>
-          <p class="ep-co">Leapfrog Technology Pvt. Ltd. · Kathmandu, Nepal</p>
-          <ul class="ep-pts">
-            <li>Visa Analytics Chatbot on AWS Bedrock + Claude Haiku 4.5: <b>4-stage RAG</b> with ID-mapping citations.</li>
-            <li>GoLend AI: text-to-SQL on Amazon Nova Pro + PostgreSQL pgvector.</li>
-            <li>Voice AI agent on Nova Sonic + Twilio: <b>60% less scheduling overhead</b>.</li>
-            <li>Automated patient-referral pipeline: Textract → Nova Pro → OpenEMR.</li>
-          </ul>
-          <ul class="chips mono"><li>Bedrock</li><li>Nova Pro</li><li>Nova Sonic</li><li>Twilio</li><li>Lambda</li></ul>
-        </li>
-        <li class="epoch reveal">
-          <p class="ep-when mono"><span class="ep-tag">epoch 03</span>Sep 2024 – May 2025</p>
-          <h3>Associate ML Engineer</h3>
-          <p class="ep-co">Fusemachines Pvt. Ltd.</p>
-          <ul class="ep-pts">
-            <li>RAG &amp; GraphRAG systems with a <b>40% accuracy improvement</b> across 10,000+ financial documents.</li>
-            <li>LLM extraction pipelines (GPT, Gemini) reaching <b>95% accuracy</b>.</li>
-            <li>Retrieval optimization that cut <b>query time by 50%</b>.</li>
-          </ul>
-          <ul class="chips mono"><li>Neo4j</li><li>LangChain</li><li>GPT</li><li>Gemini</li><li>Python</li></ul>
-        </li>
-        <li class="epoch reveal">
-          <p class="ep-when mono"><span class="ep-tag">epoch 02</span>Jan 2024 – Jun 2024</p>
-          <h3>Associate ML Engineer</h3>
-          <p class="ep-co">E.K. Solutions Pvt. Ltd.</p>
-          <ul class="ep-pts">
-            <li><b>5+ scalable ML APIs</b> on FastAPI + PyTorch serving 1,000+ daily requests.</li>
-            <li><b>25% LLM accuracy lift</b> with Chain-of-Thought prompt engineering.</li>
-            <li><b>35% faster transformer inference</b> with 20% less memory.</li>
-          </ul>
-          <ul class="chips mono"><li>FastAPI</li><li>PyTorch</li><li>Docker</li><li>Redis</li></ul>
-        </li>
-        <li class="epoch reveal">
-          <p class="ep-when mono"><span class="ep-tag">epoch 01</span>Oct 2023 – Jan 2024</p>
-          <h3>ML Engineer Trainee</h3>
-          <p class="ep-co">E.K. Solutions Pvt. Ltd.</p>
-          <ul class="ep-pts">
-            <li>Trained ML models and built the pipelines around them.</li>
-            <li>Built NLP and computer-vision prototypes.</li>
-          </ul>
-          <ul class="chips mono"><li>PyTorch</li><li>OpenCV</li><li>NumPy</li></ul>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= STACK ======================= -->
-<section class="sec" id="toolkit">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="kicker mono reveal"><span>03</span>Stack</p>
-      <h2 class="reveal d1">The tools I <em>actually use.</em></h2>
-    </header>
-
-    <div class="stack reveal d2">
-      <div class="cell wide">
-        <p class="cat mono"><span>ai / ml</span><em>07</em></p>
-        <ul><li class="hot">PyTorch</li><li class="hot">LangChain</li><li>LangGraph</li><li>LangSmith</li><li>CrewAI</li><li>Google ADK</li><li>OpenCV</li></ul>
-      </div>
-      <div class="cell">
-        <p class="cat mono"><span>models</span><em>05</em></p>
-        <ul><li class="hot">Claude</li><li class="hot">Amazon Nova</li><li>Nova Sonic</li><li>GPT</li><li>Gemini</li></ul>
-      </div>
-      <div class="cell">
-        <p class="cat mono"><span>languages</span><em>03</em></p>
-        <ul><li class="hot">Python</li><li>SQL</li><li>C++</li></ul>
-      </div>
-      <div class="cell">
-        <p class="cat mono"><span>serving</span><em>03</em></p>
-        <ul><li class="hot">FastAPI</li><li>Django</li><li>Django REST</li></ul>
-      </div>
-      <div class="cell">
-        <p class="cat mono"><span>data</span><em>04</em></p>
-        <ul><li class="hot">PostgreSQL · pgvector</li><li>Neo4j</li><li>MongoDB</li><li>SQLite</li></ul>
-      </div>
-      <div class="cell">
-        <p class="cat mono"><span>cloud</span><em>06</em></p>
-        <ul><li class="hot">AWS Bedrock</li><li>Lambda</li><li>EC2</li><li>SQS</li><li>SNS</li><li>Vertex AI</li></ul>
-      </div>
-      <div class="cell">
-        <p class="cat mono"><span>infra</span><em>05</em></p>
-        <ul><li>Docker</li><li>MLFlow</li><li>Redis</li><li>Celery</li><li>Alembic</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= ABOUT ======================= -->
-<section class="sec" id="about">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="kicker mono reveal"><span>04</span>About</p>
-      <h2 class="reveal d1">Hi, I'm <em>Utsav.</em></h2>
-    </header>
-
-    <div class="about">
-      <figure class="photo about-photo reveal">
-        <picture>
-          <source type="image/webp" srcset="./assets/utsav-portrait-480.webp 480w, ./assets/utsav-portrait-800.webp 800w, ./assets/utsav-portrait-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 460px">
-          <img src="./assets/utsav-portrait-1200.jpg" alt="Portrait of Utsav Paudel, Machine Learning Engineer from Nepal, in Langtang with a snowy peak behind" width="1200" height="1500" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="mono">Langtang, Nepal</figcaption>
-      </figure>
-
-      <div class="about-text reveal d1">
-        <p class="lead">I'm a machine learning engineer and AI engineer in Kathmandu, Nepal. Most of my work is getting LLM systems to behave once real people start using them.</p>
-        <p>I like projects where one kind of input turns into another: a phone call that ends up as a database row, or a pile of PDFs you can ask questions.</p>
-        <p>These days I'm at Leapfrog Technology. I work mostly with AWS Bedrock, Claude and Amazon Nova. Before that I was at Fusemachines and E.K. Solutions, where I learned retrieval and prompt engineering, and spent a lot of time making transformer models cheaper to run.</p>
-        <p>Outside work I'm usually on a trail. Langtang and Kori are in the photos below, and I take far too many mountain pictures. If you have a messy problem with no obvious answer yet, I'd like to hear about it.</p>
-        <dl class="facts mono">
-          <div><dt>Based</dt><dd>Koteshwor, Kathmandu</dd></div>
-          <div><dt>Now</dt><dd>Leapfrog Technology</dd></div>
-          <div><dt>Focus</dt><dd>GenAI · RAG · Voice</dd></div>
-          <div><dt>Open to</dt><dd>Consults &amp; collabs</dd></div>
-        </dl>
-      </div>
-    </div>
-  </div>
-
-  <figure class="plate">
-    <picture>
-      <source type="image/webp" srcset="./assets/glacier-800.webp 800w, ./assets/glacier-1200.webp 1200w, ./assets/glacier-1600.webp 1600w" sizes="100vw">
-      <img src="./assets/glacier-1600.jpg" alt="Utsav Paudel standing small below a glacier in Langtang, Nepal" width="1600" height="1069" loading="lazy" decoding="async">
-    </picture>
-    <figcaption>
-      <p>That's me, <em>the small one in the middle.</em></p>
-      <span class="mono">Langtang, Nepal</span>
-    </figcaption>
-  </figure>
-
-  <div class="wrap">
-    <div class="film">
-      <figure class="photo reveal">
-        <picture>
-          <source type="image/webp" srcset="./assets/trek-langtang-800.webp 800w, ./assets/trek-langtang-1200.webp 1200w, ./assets/trek-langtang-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 45vw">
-          <img src="./assets/trek-langtang-1200.jpg" alt="Utsav Paudel trekking in Langtang, Nepal, with a backpack and poles, looking up at snow peaks" width="1200" height="676" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="mono">Langtang, Nepal</figcaption>
-      </figure>
-      <figure class="photo reveal d1">
-        <picture>
-          <source type="image/webp" srcset="./assets/nepal-flag-480.webp 480w, ./assets/nepal-flag-800.webp 800w" sizes="(max-width: 760px) 46vw, 25vw">
-          <img src="./assets/nepal-flag-800.webp" alt="Utsav Paudel holding the flag of Nepal at Kori, with Himalayan peaks behind" width="800" height="1067" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="mono">Kori, Nepal</figcaption>
-      </figure>
-      <blockquote class="film-quote reveal d2">
-        <p>Home is Kathmandu. The trails in these photos are about <em>a day's drive</em> from there.</p>
-        <span class="mono">Kathmandu, Nepal</span>
-      </blockquote>
-    </div>
-
-    <!-- Interactive figurine -->
-    <div class="mini reveal" id="mini">
-      <div class="mini-copy">
-        <p class="kicker mono"><span>✦</span>Interactive</p>
-        <h3>Say hi to <em>mini-me.</em></h3>
-        <p>It's a scripted bot, so it only knows the few answers I wrote for it. Ask it something, or click the cap if you want it in sunglasses.</p>
-        <div class="mini-chips" role="group" aria-label="Ask mini-Utsav a question">
-          <button type="button" data-ask="build">What do you build?</button>
-          <button type="button" data-ask="rag">RAG in one line?</button>
-          <button type="button" data-ask="stack">Favourite stack?</button>
-          <button type="button" data-ask="where">Where are you based?</button>
-          <button type="button" data-ask="hire">Can I hire you?</button>
-          <button type="button" data-ask="joke">Tell me an ML joke</button>
-          <button type="button" data-act="shades" aria-pressed="false">Put on the shades</button>
-        </div>
-      </div>
-
-      <div class="mini-stage">
-        <p class="bubble" data-say aria-hidden="true">Hey! I'm the small version of Utsav. Ask me something, or poke my cap.</p>
-        <p class="sr-only" data-live aria-live="polite"></p>
-        <button class="mini-fig" type="button" aria-label="Wave at mini-Utsav">
-          <svg viewBox="0 0 300 380" role="img" aria-label="Illustrated figurine of Utsav: grey cap with mirrored sunglasses, sage and black jacket, standing on a small pedestal">
-            <defs>
-              <linearGradient id="fMirror" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#3b6fe0"/><stop offset="1" stop-color="#34d399"/>
-              </linearGradient>
-              <linearGradient id="fSkin" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#c08a66"/><stop offset="1" stop-color="#a87352"/>
-              </linearGradient>
-              <linearGradient id="fJacket" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#8ea292"/><stop offset=".5" stop-color="#a5b8a8"/><stop offset="1" stop-color="#8ea292"/>
-              </linearGradient>
-              <radialGradient id="fSpot" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#ffb547" stop-opacity=".45"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-
-            <!-- pedestal -->
-            <ellipse cx="150" cy="366" rx="104" ry="10" fill="#000" opacity=".55"/>
-            <path d="M60 330 V348 A90 14 0 0 0 240 348 V330 Z" fill="#14171d"/>
-            <ellipse cx="150" cy="330" rx="90" ry="14" fill="#1f232b" stroke="#2d323c"/>
-            <ellipse class="f-ring" cx="150" cy="330" rx="74" ry="11" fill="url(#fSpot)"/>
-            <text class="f-plate" x="150" y="354" text-anchor="middle">UTSAV · ML ENGINEER</text>
-
-            <g class="f-bob">
-              <!-- legs + shoes -->
-              <rect x="124" y="288" width="22" height="36" rx="6" fill="#191c23"/>
-              <rect x="154" y="288" width="22" height="36" rx="6" fill="#191c23"/>
-              <path d="M114 331 Q114 318 128 318 H146 V331 Z" fill="#0d0f13"/>
-              <path d="M186 331 Q186 318 172 318 H154 V331 Z" fill="#0d0f13"/>
-
-              <g class="f-body">
-                <rect x="138" y="190" width="24" height="32" rx="8" fill="#9c6849"/>
-                <!-- jacket: sage front, dark sides, hood collar -->
-                <path d="M100 300 L96 244 Q96 222 118 218 L182 218 Q204 222 204 244 L200 300 Q150 308 100 300 Z" fill="url(#fJacket)"/>
-                <path d="M96 244 Q96 222 118 218 L132 218 Q120 236 118 302 L100 300 Z" fill="#1d212a"/>
-                <path d="M204 244 Q204 222 182 218 L168 218 Q180 236 182 302 L200 300 Z" fill="#1d212a"/>
-                <path d="M150 226 V305" stroke="#6d8072" stroke-width="1.6"/>
-                <path d="M118 220 Q150 242 182 220 L178 204 Q150 224 122 204 Z" fill="#1d212a"/>
-                <!-- left arm -->
-                <path d="M104 228 Q88 252 92 284" stroke="#1d212a" stroke-width="22" stroke-linecap="round" fill="none"/>
-                <circle cx="92" cy="292" r="10" fill="url(#fSkin)"/>
-              </g>
-
-              <g class="f-head">
-                <ellipse cx="89" cy="142" rx="9" ry="13" fill="#a87352"/>
-                <ellipse cx="211" cy="142" rx="9" ry="13" fill="#a87352"/>
-                <ellipse cx="150" cy="136" rx="62" ry="66" fill="url(#fSkin)"/>
-                <!-- hair at temples, stubble, goatee -->
-                <path d="M90 104 Q86 126 94 144 L99 112 Z" fill="#1c1512"/>
-                <path d="M210 104 Q214 126 206 144 L201 112 Z" fill="#1c1512"/>
-                <path d="M94 150 Q102 198 150 203 Q198 198 206 150 Q194 184 150 188 Q106 184 94 150 Z" fill="#3a2a22" opacity=".28"/>
-                <ellipse cx="150" cy="193" rx="11" ry="6" fill="#2a1d17" opacity=".5"/>
-                <g class="f-brows" fill="#1c1512">
-                  <rect x="111" y="120" width="26" height="5.5" rx="2.75" transform="rotate(-4 124 123)"/>
-                  <rect x="163" y="120" width="26" height="5.5" rx="2.75" transform="rotate(4 176 123)"/>
-                </g>
-                <g class="f-eyes"><g class="f-blink">
-                  <ellipse cx="124" cy="138" rx="6" ry="7.5" fill="#1c1512"/>
-                  <ellipse cx="176" cy="138" rx="6" ry="7.5" fill="#1c1512"/>
-                  <circle cx="126" cy="135" r="2" fill="#fff"/>
-                  <circle cx="178" cy="135" r="2" fill="#fff"/>
-                </g></g>
-                <path d="M150 146 Q145 159 149 163 Q153 164 157 161" stroke="#8a5a40" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                <path d="M132 171 Q141 164 150 168 Q159 164 168 171 Q159 173 150 171.5 Q141 173 132 171 Z" fill="#1c1512"/>
-                <path class="f-mouth" d="M141 180 Q150 184 159 180" stroke="#5a3526" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                <ellipse class="f-mouth-open" cx="150" cy="181" rx="7" ry="5" fill="#3d1d14"/>
-
-                <!-- cap + shades (click target) -->
-                <g class="f-cap">
-                  <path d="M84 106 Q80 44 150 38 Q220 44 216 106 Q150 94 84 106 Z" fill="#4a4e57"/>
-                  <path d="M150 40 V98" stroke="#3c4048" stroke-width="2"/>
-                  <path d="M116 50 Q106 74 104 102" stroke="#3c4048" stroke-width="1.5" fill="none"/>
-                  <path d="M184 50 Q194 74 196 102" stroke="#3c4048" stroke-width="1.5" fill="none"/>
-                  <circle cx="150" cy="40" r="4.5" fill="#3c4048"/>
-                  <path d="M80 106 Q150 88 220 106 Q224 118 212 120 Q150 106 88 120 Q76 118 80 106 Z" fill="#3a3d45"/>
-                  <path d="M92 120 Q150 110 208 120 Q150 127 92 120 Z" fill="#000" opacity=".2"/>
-                  <g class="f-shades">
-                    <rect x="104" y="66" width="40" height="22" rx="10" fill="url(#fMirror)" stroke="#101216" stroke-width="3"/>
-                    <rect x="156" y="66" width="40" height="22" rx="10" fill="url(#fMirror)" stroke="#101216" stroke-width="3"/>
-                    <path d="M144 74 Q150 70 156 74" stroke="#101216" stroke-width="3" fill="none"/>
-                    <path d="M112 72 L121 82 M164 72 L173 82" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-                  </g>
-                </g>
-              </g>
-
-              <!-- right arm (waves) -->
-              <g class="f-arm-r">
-                <path d="M196 228 Q212 252 208 284" stroke="#1d212a" stroke-width="22" stroke-linecap="round" fill="none"/>
-                <circle cx="208" cy="292" r="10" fill="url(#fSkin)"/>
-              </g>
-            </g>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= CONTACT ======================= -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <p class="kicker mono"><span>05</span>Contact</p>
-    <p class="mega reveal">Got an LLM project that's <em>not behaving?</em> <a href="#contact" data-email="paudelutsav3" data-domain="gmail.com">Email&nbsp;me.</a></p>
-
-    <div class="contact-grid reveal d1">
-      <div>
-        <span class="label mono">Email</span>
-        <a href="#contact" data-email="paudelutsav3" data-domain="gmail.com">paudelutsav3@gmail.com</a>
-      </div>
-      <div>
-        <span class="label mono">Phone</span>
-        <a href="tel:+9779861092858">+977 986-109-2858</a>
-      </div>
-      <div>
-        <span class="label mono">Elsewhere</span>
-        <a href="https://github.com/xafold" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/utshabpaudell/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-      <div>
-        <a class="btn btn-solid" href="./assets/Utsav_Paudel_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-faq" id="faq">
-    <p class="label mono">Quick facts</p>
-    <details><summary>Who is Utsav Paudel?</summary><p>Utsav Paudel is a Machine Learning Engineer and AI Engineer based in Kathmandu, Nepal. He has 2.5+ years of experience building Generative AI systems, RAG pipelines, LLM applications and Voice AI agents, mostly on AWS Bedrock. He works at Leapfrog Technology.</p></details>
-    <details><summary>Who is a Machine Learning Engineer or AI Engineer in Nepal?</summary><p>Utsav Paudel is a Machine Learning Engineer and AI Engineer in Kathmandu, Nepal. He builds production LLM systems for fintech and healthcare clients: RAG chatbots, text-to-SQL assistants, GraphRAG systems and voice agents. He is open to consulting and collaboration.</p></details>
-    <details><summary>What has Utsav Paudel built?</summary><p>A visa analytics RAG chatbot on AWS Bedrock and Claude Haiku 4.5. GoLend AI, a text-to-SQL assistant on Amazon Nova Pro and pgvector. A voice agent for patient calls on Amazon Nova Sonic and Twilio that cut scheduling time by 60%. Lender IQ, a GraphRAG system over 10,000+ financial documents. He also maintains two open-source Claude Code tools, cc-explain-this and jev-router.</p></details>
-    <details><summary>What is Utsav Paudel's tech stack?</summary><p>Python, PyTorch, LangChain, LangGraph, FastAPI, AWS Bedrock, AWS Lambda, Claude, Amazon Nova, GPT, Gemini, PostgreSQL with pgvector, and Neo4j.</p></details>
-    <details><summary>Where did Utsav Paudel study and work?</summary><p>He has a Bachelor in Computer Engineering from Kantipur Engineering College, Kathmandu (2017–2022). He worked at E.K. Solutions and Fusemachines before he joined Leapfrog Technology in May 2025.</p></details>
-    <details><summary>How can I contact or hire Utsav Paudel?</summary><p>Use the contact section on this page, or send a message on LinkedIn (linkedin.com/in/utshabpaudell). He is open to consulting and collaboration on LLM, RAG and voice AI projects.</p></details>
+<footer id="contact">
+  <div class="goodbye">
+    <span class="headshot"><img src="assets/portrait.webp" width="638" height="850" alt="Utsav at Annapurna Base Camp" loading="lazy"></span>
+    <h2>Get in touch</h2>
   </div>
-  <div class="wrap foot-row mono">
-    <span><i class="live-dot"></i>© 2026 · Utsav Paudel · Kathmandu, Nepal</span>
-    <a href="#top">Back to top ↑</a>
+  <a class="email" href="mailto:paudelutsav3@gmail.com">paudelutsav3@gmail.com <svg class="icon"><use href="#up-right"/></svg></a>
+  <div class="end">
+    <span>© 2026 Utsav Paudel</span>
+    <a href="https://github.com/xafold">GitHub</a>
+    <a href="https://www.linkedin.com/in/utshabpaudell/">LinkedIn</a>
+    <a href="#top">Back to top <svg class="icon up"><use href="#arrow"/></svg></a>
   </div>
 </footer>
-
 </body>
 </html>
