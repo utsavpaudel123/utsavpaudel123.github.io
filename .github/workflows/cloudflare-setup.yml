@@ -31,7 +31,7 @@ jobs:
         if: always()
         run: |
           sleep 20
-          for u in http://utsavpaudel.me/ https://www.utsavpaudel.me/projects?x=1 https://utsavpaudel.com.np/ https://utsavpaudel.com.np/projects http://www.utsavpaudel.com.np/; do
+          for u in http://utsavpaudel.me/ http://www.utsavpaudel.me/ https://www.utsavpaudel.me/projects?x=1 http://utsavpaudel.com.np/ https://utsavpaudel.com.np/ https://utsavpaudel.com.np/projects?x=1 http://www.utsavpaudel.com.np/ https://www.utsavpaudel.com.np/ https://utsavpaudel.me/nope-404-check; do
             printf '%-45s ' "$u"
             curl -s -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url}\n' "$u" || echo "request failed"
           done
