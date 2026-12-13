@@ -26,7 +26,7 @@ const SITE = 'https://utsavpaudel.me';
 const POSTS = join(ROOT, 'blog', 'posts');
 const AUTHOR = 'Utsav Paudel';
 const PERSON_ID = `${SITE}/#person`;
-const CSS = '/blog/blog.css?v=20261213b';
+const CSS = '/blog/blog.css?v=20261213c';
 const SITE_CSS = '/style.css?v=20261213b';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

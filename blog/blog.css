@@ -11,13 +11,16 @@
 .bar nav .icon {width:1em;height:1em;stroke-width:2}
 .bar nav a[href="/blog/"] {color:var(--accent)}
 
+/* One centred reading column, the same on the index and on posts. */
 main {padding:clamp(24px,5vw,90px) var(--pad) var(--space)}
-main h1 {font-size:var(--heading);letter-spacing:-.055em;line-height:1;font-weight:540;margin-left:-.05em}
+main > * {width:100%;max-width:46rem;margin-left:auto;margin-right:auto}
+main p, main li {max-width:none}
+main h1 {font-size:var(--heading);letter-spacing:-.055em;line-height:1;font-weight:540}
 main .role {margin-top:clamp(20px,3vw,40px)}
-main .summary {max-width:46ch}
+main .summary {max-width:none}
 
 /* Blog index: posts listed like the Experience section. */
-.posts {list-style:none;padding:0;margin:var(--space) 0 0;max-width:56rem}
+.posts {list-style:none;padding:0;margin-top:calc(.6 * var(--space))}
 .posts article {padding:2.2em 0;border-top:1px solid var(--soft)}
 .posts h2 {font-size:var(--lead);letter-spacing:-.037em;line-height:1.14;margin:.35em 0 .5em}
 .posts h2 a {display:inline}
@@ -25,10 +28,10 @@ main .summary {max-width:46ch}
 .posts .text-link {margin-top:1.2em}
 
 /* Post. */
-.post {max-width:52rem}
+.post {max-width:46rem}
 .crumbs {font-size:var(--small);color:var(--mute);margin-bottom:clamp(20px,3vw,40px)}
 .crumbs a {display:inline}
-.post h1 {font-size:clamp(2.6rem,5.2vw,5.6rem);line-height:1.02}
+.post h1 {font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.04}
 .post .meta {margin-top:.6em}
 .tags {font-size:var(--small);color:var(--mute);margin-top:.4em}
 
@@ -39,7 +42,6 @@ main .summary {max-width:46ch}
 .toc a {display:inline}
 
 .prose {margin-top:clamp(40px,5vw,72px)}
-.prose p, .prose li {max-width:46ch}
 .prose h2 {font-size:var(--lead);letter-spacing:-.037em;line-height:1.14;margin:2.2em 0 .8em}
 .prose h3 {font-size:var(--body);font-weight:600;letter-spacing:-.016em;margin:1.8em 0 .6em}
 .prose ul, .prose ol {padding-left:1.2em;margin:1em 0}
@@ -48,7 +50,7 @@ main .summary {max-width:46ch}
 .prose a {display:inline;color:var(--accent);text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:.06em}
 .prose code {font:.88em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .prose p code, .prose li code {background:var(--soft);padding:.1em .35em;border-radius:6px}
-.prose pre {margin:1.4em 0;padding:20px 24px;background:var(--dark);color:var(--light);overflow-x:auto;max-width:46rem}
+.prose pre {margin:1.4em 0;padding:20px 24px;background:var(--dark);color:var(--light);overflow-x:auto}
 .prose pre code {font-size:.95rem}
 .prose blockquote {margin:1.5em 0;padding-left:1.2em;border-left:3px solid var(--accent)}
 .prose blockquote p {color:var(--mute)}
@@ -57,7 +59,7 @@ main .summary {max-width:46ch}
 /* Author, like the footer's headshot. */
 .author {display:flex;gap:clamp(18px,2vw,32px);align-items:flex-start;margin-top:var(--space);padding-top:2.2em;border-top:1px solid var(--soft)}
 .author img {width:clamp(60px,6vw,104px);aspect-ratio:1;height:auto;border-radius:50%;object-position:center 45%;flex:none}
-.author p {color:var(--mute);max-width:46ch}
+.author p {color:var(--mute)}
 .author strong {color:var(--ink);font-weight:550}
 .author .text-link {margin-top:.6em}
 
