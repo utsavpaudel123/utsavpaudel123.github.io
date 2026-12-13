@@ -1,0 +1,37 @@
+name: Cloudflare redirects and HTTPS
+
+# Runs when this branch is pushed. The mode comes from .github/cloudflare-mode:
+# "dry-run" only reads and prints the plan, "apply" makes the changes.
+on:
+  push:
+    branches: [cloudflare-setup]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-setup
+  cancel-in-progress: false
+
+jobs:
+  cloudflare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read mode
+        id: mode
+        run: echo "mode=$(tr -d '[:space:]' < .github/cloudflare-mode)" >> "$GITHUB_OUTPUT"
+      - name: Show current settings and ${{ steps.mode.outputs.mode }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: python3 .github/scripts/cloudflare_setup.py
+      - name: Check live redirects
+        if: always()
+        run: |
+          sleep 20
+          for u in http://utsavpaudel.me/ https://www.utsavpaudel.me/projects?x=1 https://utsavpaudel.com.np/ https://utsavpaudel.com.np/projects http://www.utsavpaudel.com.np/; do
+            printf '%-45s ' "$u"
+            curl -s -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url}\n' "$u" || echo "request failed"
+          done
