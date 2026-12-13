@@ -102,56 +102,6 @@
   },{rootMargin:'-35% 0px -35% 0px'});
   historyObserver.observe(about);
 
-  const plot = $('#drawing');
-  const ctx = plot.getContext('2d');
-  let selected = 0;
-  function diagram() {
-    const ratio = Math.min(2,devicePixelRatio);
-    const width = plot.width = plot.clientWidth*ratio;
-    const height = plot.height = plot.clientHeight*ratio;
-    const base = Math.min(width,height*1.35);
-    ctx.translate(width/2,height/2);
-    ctx.scale(base/800,base/800);
-    ctx.fillStyle = '#fff';
-    function dot(x,y,opacity,r=1.3) {
-      ctx.globalAlpha = opacity;
-      ctx.beginPath();
-      ctx.arc(x,y,r,0,Math.PI*2);
-      ctx.fill();
-    }
-    const tau = Math.PI * 2;
-    for (let i=0;i<140;i++) {
-      for (let j=0;j<94;j++) {
-        const x = i/139-.5, y = j/93-.5;
-        const a = x*tau, b = y*tau;
-        if (selected === 0) {
-          const wave = 165*Math.sin(9*x + 2.5*y)*Math.exp(-17*x*x);
-          dot(715*x, wave+177*y*Math.cos(5*x-1.7)+53*Math.sin(a+b/3),.45+.43*Math.cos(a-b),1.48);
-        } else if (selected === 1) {
-          const leaf = Math.floor(j/19);
-          dot(424*x+224*y, -242*x+125*y+58*(leaf-2)+26*Math.sin(a),.42+leaf*.12,1.32);
-        } else if (selected === 2) {
-          const layer = Math.floor(j/32);
-          dot(240*Math.cos(a),78*Math.sin(a)+110*(layer-1)+2.6*(j%32-16),.57+.38*Math.sin(a));
-        } else if (selected === 3) {
-          const r = 182+55*Math.sin(3*a+2*b);
-          dot(r*Math.cos(a)+30*Math.cos(b),r*Math.sin(a)+38*Math.sin(b),.54+.45*Math.sin(b-a),1.5);
-        } else {
-          dot(657*x,106*Math.sin(a*1.3+Math.floor(j/31)*2.09)+(j%31-15)*4,.65+.33*Math.cos(a+b),1.48);
-        }
-      }
-    }
-  }
-  new ResizeObserver(diagram).observe(plot);
-  const projects = Array.from(document.querySelectorAll('.cases details'));
-  projects.forEach((panel,index) => panel.addEventListener('toggle',() => {
-    if (!panel.open) return;
-    selected = index;
-    diagram();
-    if (!reduced.matches) plot.animate([{opacity:.26,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:570,easing:'ease-out'});
-    if (panel.getBoundingClientRect().top<0) panel.scrollIntoView({block:'start'});
-  }));
-
   if (!reduced.matches) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {

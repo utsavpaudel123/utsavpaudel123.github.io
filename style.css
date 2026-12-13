@@ -148,7 +148,7 @@ details p {margin-top:.84em}
 .cases details p:last-child {margin-bottom:1.6em}
 .cases .text-link {margin-top:2em}
 .plot {position:sticky;top:0;align-self:start;height:100svh;overflow:hidden;background:var(--accent)}
-.plot canvas {width:100%;height:100%}
+
 .source {background:var(--dark);color:var(--light);padding:var(--space) var(--pad)}
 .feature {display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:5.2vw var(--pad)}
 .feature h2 {grid-column:1/-1}
@@ -156,9 +156,11 @@ details p {margin-top:.84em}
 .demo-copy h3 {font-size:clamp(36px,4.4vw,86px);margin-bottom:.5em}
 .demo-copy p,.repos p {color:var(--sub)}
 .demo-copy .primary {background:var(--light);color:var(--dark)}
-.repos {margin-top:6vw;display:grid;gap:10px}
-.repos a {display:grid;grid-template-columns:35% 1fr auto;gap:3vw;padding:20px 0;justify-items:start}
-.repos .icon {width:26px;height:26px}
+.repos {margin-top:6vw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
+.repos a {display:grid;grid-template-columns:1fr auto;gap:16px;padding:24px 0;justify-items:start}
+.repos .icon {grid-area:1/2;width:26px;height:26px}
+.repos p {grid-column:1/-1}
+.repos h3 {overflow-wrap:anywhere}
 .story {display:grid;grid-template-columns:1fr 1fr;align-items:start}
 .career {grid-area:1/1;padding-bottom:calc(.5 * var(--space))}
 .about {grid-area:2/1;min-height:92svh}
@@ -226,14 +228,12 @@ button:active,a:active {transform:scale(.97)}
   .signatures {position:static;width:auto;margin:30px var(--pad) 38px}
   .actions {margin-top:25px}
   .feature,.work,.story {display:flex;flex-direction:column;gap:0;align-items:stretch}
-  .plot {align-self:stretch;order:-1;position:relative;top:auto;height:47vw}
   .cases {padding-top:60px}
   .cases summary {font-size:clamp(36px,6.4vw,56px)}
   .demo {margin:42px 0}
   .demo-copy h3 {font-size:clamp(36px,6.4vw,56px)}
-  .repos {margin-top:60px}
-  .repos a {grid-template-columns:1fr auto;gap:12px}
-  .repos a p {grid-row:2;grid-column:1/-1}
+  .repos {margin-top:60px;grid-template-columns:1fr;gap:36px}
+  .repos article {width:100%;max-width:540px;margin:auto}
   .scenery {height:65vw;position:relative}
   .scenery .evening {display:none}
   .scenery img {object-position:50% 66%}
@@ -271,7 +271,6 @@ button:active,a:active {transform:scale(.97)}
   .actions {gap:6vw}
   .primary,.download,.text-link {font-size:15px}
   .primary {gap:12px;min-height:51px;padding:0 20px}
-  .plot {height:68vw}
   .cases {padding-top:48px}
   .cases h2 {margin-bottom:.94em}
   .cases .text-link {margin-top:1.4em}
@@ -441,4 +440,51 @@ button:active,a:active {transform:scale(.97)}
 }
 @media(prefers-reduced-motion:reduce) {
   .mini .face,.mini .eyes {transform:none}
+}
+
+/* Project walkthroughs */
+.plot {display:grid;place-items:center;color:white}
+.plot:empty,#movie[hidden],.demo [hidden] {display:none}
+.walkthrough {width:100%;background:#173570;color:white;display:grid;justify-items:center;padding:6% 4% 3%}
+.plot .walkthrough {background:transparent;max-width:100%;width:min(50vw,99svh);padding:0 4%}
+.walkthrough canvas {width:100%;height:auto;aspect-ratio:10/7}
+.walkthrough figcaption {text-align:center;font-size:var(--small);font-weight:500;line-height:1.3;margin:4% 0 0;min-height:2.6em;display:grid;align-items:center;text-wrap:balance}
+.plot figcaption {font-size:clamp(18px,1.65vw,31px);letter-spacing:-.018em}
+.transport {display:flex;align-items:center;width:100%;padding:0 1%;gap:4px}
+.plot .transport {width:82%;max-width:530px}
+.transport button {height:44px;width:44px;flex:none;border-radius:50%}
+.transport svg {width:20px;height:20px;fill:currentColor}
+.transport button:hover {background:#ffffff20}
+.transport input {appearance:none;cursor:pointer;display:block;background:none;min-width:0;flex:1;height:44px;margin:0;accent-color:white}
+.transport input::-webkit-slider-runnable-track {height:4px;background:#ffffff5c;border-radius:4px}
+.transport input::-webkit-slider-thumb {appearance:none;width:14px;height:14px;border-radius:50%;background:white;margin-top:-5px}
+.transport input::-moz-range-track {height:4px;background:#ffffff5c;border-radius:4px}
+.transport input::-moz-range-thumb {border:0;width:14px;height:14px;border-radius:50%;background:white}
+.transport input::-moz-range-progress {background:white;height:4px}
+.cases summary {scroll-margin-top:18px}
+.demo {min-width:0}
+.demo .walkthrough {padding:0 6% 1%}
+.demo canvas {width:94%}
+.demo .walkthrough figcaption {margin-top:0}
+#movie {margin-top:9px;color:var(--light);text-decoration:underline;text-underline-offset:4px}
+.repos article:nth-child(2) .walkthrough {background:#253368}
+.repos article:nth-child(3) .walkthrough {background:#13435e}
+@media(min-width:901px) and (max-width:1150px) {
+  .repos {gap:2vw}
+  .repos h3 {font-size:var(--lead)}
+  .repos .icon {width:20px;height:20px}
+}
+@media(max-width:900px){
+  .plot {position:relative;top:auto;height:auto;width:100%;margin:24px auto;max-width:540px;padding:16px 0 10px}
+  .plot .walkthrough {width:100%}
+  .plot .transport {width:100%}
+  .plot figcaption {font-size:var(--body);min-height:2.6em;margin:0}
+  .work {min-height:0}
+  .demo {width:100%;max-width:540px;align-self:center}
+  .repos a {padding-bottom:0}
+  .repos .walkthrough figcaption {margin-top:0}
+}
+@media(min-width:901px) and (max-height:520px) {
+  .plot .walkthrough {width:min(50vw,79svh)}
+  .plot figcaption {margin:0;font-size:var(--small)}
 }

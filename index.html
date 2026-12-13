@@ -35,7 +35,7 @@
   <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
   <meta name="twitter:image:alt" content="Utsav Paudel, machine learning and AI engineer, at Annapurna Base Camp in Nepal.">
   <link rel="preload" as="image" href="assets/utsav.webp" imagesrcset="assets/utsav-small.webp 1050w, assets/utsav.webp 1728w" imagesizes="(max-width: 900px) 125vw, 100vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=20261212m">
+  <link rel="stylesheet" href="style.css?v=20261213">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,8 +79,9 @@
     ]
   }
   </script>
-  <script defer src="main.js?v=20261212"></script>
+  <script defer src="main.js?v=20261213"></script>
   <script defer src="cloud.js"></script>
+  <script defer src="previews.js"></script>
   <script defer src="mini.js"></script>
 </head>
 <body id="top">
@@ -180,17 +181,18 @@
       </details>
       <a class="text-link" href="#open-source">Explore open source <svg class="icon down"><use href="#arrow"/></svg></a>
     </div>
-    <div class="plot" aria-hidden="true"><canvas id="drawing"></canvas></div>
+    <div class="plot"></div>
   </section>
 
   <section class="source" id="open-source" aria-labelledby="open-title">
     <div class="feature">
       <h2 id="open-title">Open source</h2>
       <div class="demo">
-        <video width="908" height="686" controls playsinline preload="none" loading="lazy" poster="assets/attention.jpg" aria-label="Unfold narrated demonstration of one self-attention head">
+        <video width="908" height="686" controls playsinline preload="none" poster="assets/attention.jpg" aria-label="Unfold narrated demonstration of one self-attention head">
           <source src="assets/attention.mp4" type="video/mp4">
           <a href="assets/attention.mp4">Watch the attention demo</a>
         </video>
+        <button type="button" class="text-link" id="movie" hidden>Watch narrated demo</button>
       </div>
       <div class="demo-copy">
         <h3>Unfold</h3>
