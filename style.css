@@ -550,3 +550,9 @@ button:active,a:active {transform:scale(.97)}
   .photos {transform:none!important}
   .trail .arm {transform:none!important}
 }
+
+/* Menu with the Blog link: let the bar use the space up to the photo, and keep each link on one line. */
+@media(min-width:901px) {
+  .mast {width:auto;right:calc(50% + 2vw)}
+  .mast nav a {white-space:nowrap}
+}
