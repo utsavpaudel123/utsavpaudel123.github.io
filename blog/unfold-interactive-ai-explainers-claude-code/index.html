@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers | Utsav Paudel</title>
+  <meta name="description" content="An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.">
+  <meta name="author" content="Utsav Paudel">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#f8f9fb">
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+      document.documentElement.dataset.theme = ['dark','light'].includes(preference)
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="canonical" href="https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/">
+  <link rel="icon" href="/favicon.svg?v=20261212" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Utsav Paudel's blog" href="https://utsavpaudel.me/blog/feed.xml">
+  <link rel="me" href="https://github.com/xafold">
+  <link rel="me" href="https://www.linkedin.com/in/utshabpaudell/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Utsav Paudel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/">
+  <meta property="og:title" content="How I Built Unfold, a Claude Code Skill for Interactive AI Explainers | Utsav Paudel">
+  <meta property="og:description" content="An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.">
+  <meta property="og:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Utsav Paudel at Annapurna Base Camp, Nepal.">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <meta property="article:author" content="https://utsavpaudel.me/">
+  <meta property="article:tag" content="Claude Code">
+  <meta property="article:tag" content="Agent skills">
+  <meta property="article:tag" content="Transformers">
+  <meta property="article:tag" content="Open source">
+  <meta property="article:tag" content="ML engineering in Nepal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I Built Unfold, a Claude Code Skill for Interactive AI Explainers | Utsav Paudel">
+  <meta name="twitter:description" content="An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.">
+  <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <link rel="stylesheet" href="/blog/blog.css?v=20261213">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/#post",
+      "headline": "How I Built Unfold, a Claude Code Skill for Interactive AI Explainers",
+      "description": "An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.",
+      "url": "https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/",
+      "mainEntityOfPage": "https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "en",
+      "wordCount": 1232,
+      "keywords": [
+        "Claude Code",
+        "Agent skills",
+        "Transformers",
+        "Open source",
+        "ML engineering in Nepal"
+      ],
+      "image": "https://utsavpaudel.me/assets/social.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://utsavpaudel.me/#person",
+        "name": "Utsav Paudel",
+        "url": "https://utsavpaudel.me/",
+        "jobTitle": "Machine Learning Engineer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kathmandu",
+          "addressCountry": "NP"
+        },
+        "sameAs": [
+          "https://github.com/xafold",
+          "https://www.linkedin.com/in/utshabpaudell/"
+        ]
+      },
+      "publisher": {
+        "@id": "https://utsavpaudel.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://utsavpaudel.me/blog/#blog",
+        "name": "Utsav Paudel's blog",
+        "url": "https://utsavpaudel.me/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Utsav Paudel",
+          "item": "https://utsavpaudel.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://utsavpaudel.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How I Built Unfold, a Claude Code Skill for Interactive AI Explainers",
+          "item": "https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="/" aria-label="Utsav Paudel, home"><img src="/favicon.svg?v=20261212" alt="" width="54" height="38"></a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme-toggle" aria-label="Switch between dark and light mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+  </button>
+</header>
+<main id="content">
+  <article class="post">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+    <h1>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</h1>
+    <p class="meta">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Kathmandu, Nepal · <time datetime="2026-12-13">December 13, 2026</time> · 6 min read</p>
+    <ul class="tags"><li>Claude Code</li><li>Agent skills</li><li>Transformers</li><li>Open source</li><li>ML engineering in Nepal</li></ul>
+    <nav class="toc" aria-label="In this post"><p>In this post</p><ol><li><a href="#what-unfold-makes">What Unfold makes</a></li><li><a href="#the-design-rules-that-mattered">The design rules that mattered</a></li><li><a href="#how-the-skill-checks-its-own-work">How the skill checks its own work</a></li><li><a href="#narration-without-pasting-keys">Narration without pasting keys</a></li><li><a href="#what-i-learned-about-writing-agent-skills">What I learned about writing agent skills</a></li><li><a href="#try-it">Try it</a></li></ol></nav>
+    <div class="prose">
+<p>Most explanations of self-attention fail in the same place. The diagram shows boxes labelled Q, K and V, a few arrows, and a softmax somewhere in the middle. Then the reader is asked to trust that the numbers work out. They never see a number.</p>
+<p>I’m a machine learning engineer in Kathmandu, Nepal, and part of my work is helping other engineers learn to build with generative AI. I wanted a figure where you could change one number in the input and follow it through every matrix until it reached the output. So I built <a href="https://github.com/xafold/unfold" rel="noopener">Unfold</a>, an open-source <a href="https://claude.com/claude-code" rel="noopener">Claude Code</a> skill that makes interactive explainers for software and math ideas.</p>
+<p>This post covers what Unfold makes, the design rules that made the figures good, and what building it taught me about writing skills for AI coding agents.</p>
+<h2 id="what-unfold-makes">What Unfold makes</h2>
+<p>You ask Claude Code for a figure in plain words, for example “make me an interactive explainer of gradient descent for my ML course notes”. The skill starts by itself when the request fits. What comes back is one standalone HTML page with no runtime dependencies.</p>
+<p>The best way to see it is the <a href="https://xafold.github.io/unfold/examples/attention-head/attention-head.html" rel="noopener">attention head demo</a>. It shows one causal self-attention head on the sentence “the cat sat on the mat” in six scenes: the whole head, then embed, project, score, softmax and mix. You can type new values into the row for “sat”, and the whole head computes again. Every cell on screen updates.</p>
+<p>The repository ships nine worked examples, and each one asks the reader to do something:</p>
+<ul><li><strong>Attention head:</strong> edit one row of the input and watch the head recompute.</li><li><strong>B-tree insert:</strong> pick a key and follow the search path through splits and promotions.</li><li><strong>Event loop:</strong> step through the JavaScript event loop that prints A D C B.</li><li><strong>Dijkstra:</strong> click a source node, change edge weights and run the algorithm again.</li><li><strong>Backprop:</strong> take gradient steps on a tiny 2-2-1 network and watch the loss fall.</li><li><strong>TCP handshake, regex NFA, function calls in six languages, and Google search:</strong> each with its own input to play with.</li></ul>
+<h2 id="the-design-rules-that-mattered">The design rules that mattered</h2>
+<p>The first versions looked impressive and taught very little. The figures got better when I wrote a few strict rules into the skill.</p>
+<h3 id="every-number-comes-from-a-truth-model">Every number comes from a truth model</h3>
+<p>Each figure has a small <code>model.mjs</code> file that does the real computation, with asserts. The page draws what the model computes. If the attention scores don’t sum to one after softmax, the build fails before anyone sees the page.</p>
+<p>This sounds obvious, but it is the rule a language model breaks most often. Ask an LLM to “draw a matrix with example values” and it will happily write numbers that don’t multiply correctly. A truth model turns the figure from an illustration into something a reader can check by hand.</p>
+<h3 id="draw-the-real-structure-not-a-metaphor">Draw the real structure, not a metaphor</h3>
+<p>Unfold was inspired by another skill that explains physical machines. For abstract ideas I dropped its main rule, which was to invent a machine. A metaphor hides the idea behind a second layer the reader has to decode. Instead, the figure draws the actual shape of the concept: vectors, matrices, trees, graphs and timelines.</p>
+<h3 id="one-colour-per-concept">One colour per concept</h3>
+<p>Each concept keeps one colour everywhere in the figure, picked from seven hues. If queries are blue in the overview, they are blue in the score matrix and blue in the equation. The reader learns the colour once and reads the rest of the figure faster.</p>
+<h3 id="the-reader-does-the-operation">The reader does the operation</h3>
+<p>A figure the reader only watches is a video. Every Unfold example has a live input: insert a key, step the loop, edit a weight, type a string for the regex to match. The math sits next to the shapes in MathML, so the equation and the picture update together.</p>
+<h2 id="how-the-skill-checks-its-own-work">How the skill checks its own work</h2>
+<p>A skill for a coding agent is a set of instructions plus the scripts that support them. The instructions tell Claude Code what to do. The scripts let it check whether it did it. I learned that the second half matters as much as the first.</p>
+<p>When Unfold builds a figure, Claude Code works through these steps:</p>
+<ol><li>Find the shape of the concept, such as a structure, a process or a transform of numbers.</li><li>Write <code>model.mjs</code> with the real computation and asserts.</li><li>Write <code>build.mjs</code>, which builds the scenes with a shared kit.</li><li>Build a dark page and a light page.</li><li>Take screenshots of every scene in dark mode, light mode, at 390 pixels wide and with reduced motion, and read them.</li><li>Check the text on the page against a word budget.</li></ol>
+<p>The screenshot script fails on console errors, sideways scrolling, overlapping text and equations that are too wide. Because the agent reads its own screenshots, it catches layout problems a human reviewer would otherwise find later. The word budget keeps the explanations short, because a figure buried under paragraphs stops being a figure.</p>
+<p>Some examples go further and check against real tools. The function-call example runs the same program in Python, Node, Ruby, C, Java and Rust and confirms each listing against the real output. The Dijkstra example checks its result against Floyd-Warshall.</p>
+<h2 id="narration-without-pasting-keys">Narration without pasting keys</h2>
+<p>Each scene can have a recorded voice, and the figure lights up the part the voice is talking about. Claude writes a narration script first, you approve it, and then each scene is recorded with a text-to-speech provider. Unfold supports Gemini, OpenAI and ElevenLabs, and falls back to the browser’s built-in voice when no key is set.</p>
+<p>One rule here is worth copying into any agent skill. The skill checks which API keys are set by name only and never prints a value. It never asks you to paste a key into the chat. You set the key in your shell profile and restart Claude Code. Agents read everything in their context, so secrets should never enter it.</p>
+<h2 id="what-i-learned-about-writing-agent-skills">What I learned about writing agent skills</h2>
+<p>Building Unfold changed how I approach AI engineering work generally:</p>
+<ul><li><strong>Give the agent a way to verify, not just instructions.</strong> Asserts, screenshots and budgets did more for quality than any amount of wording in the prompt.</li><li><strong>Ship complete examples.</strong> The skill tells Claude Code to open the closest example before starting. A worked example carries hundreds of small decisions that are hard to write down as rules.</li><li><strong>Test changes blind.</strong> I compared versions of the skill in blind A/B rounds and kept the patterns that won, rather than the ones I liked.</li><li><strong>Keep dependencies at zero.</strong> There is no <code>package.json</code> and nothing to install with npm. Node.js and Chrome are enough, which makes the skill easy to run anywhere.</li></ul>
+<h2 id="try-it">Try it</h2>
+<p>You need Claude Code. Install the plugin with:</p>
+<pre><code class="language-text">/plugin install unfold --marketplace xafold/unfold</code></pre>
+<p>Then ask for a figure in plain words, or call it by name, for example <code>/unfold:unfold B-tree insert</code>. The code, examples and docs are on <a href="https://github.com/xafold/unfold" rel="noopener">GitHub</a> under the MIT license.</p>
+<p>If you are an engineer in Nepal learning how transformers or classic algorithms work, I hope the examples help. And if you build something with Unfold, I would love to see it. You can find more of my work as an ML and AI engineer on <a href="https://utsavpaudel.me/">my portfolio</a>.</p>
+    </div>
+    <aside class="author">
+      <img src="/assets/utsav-portrait-480.webp" width="96" height="96" alt="Utsav Paudel" loading="lazy">
+      <div>
+        <p><strong>Utsav Paudel</strong> is a machine learning engineer and AI engineer in Kathmandu, Nepal. He builds voice agents, RAG search systems, agentic AI workflows and open-source developer tools.</p>
+        <p><a href="/">See his work</a> · <a href="https://github.com/xafold" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/utshabpaudell/" rel="me">LinkedIn</a></p>
+      </div>
+    </aside>
+    
+  </article>
+</main>
+<footer class="foot">
+  <span>© 2026 Utsav Paudel, machine learning engineer in Kathmandu, Nepal</span>
+  <span><a href="/">Portfolio</a> · <a href="https://github.com/xafold" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/utshabpaudell/" rel="me">LinkedIn</a> · <a href="/blog/feed.xml">RSS</a></span>
+</footer>
+<script>
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('portfolio-theme', next); } catch {}
+  });
+</script>
+</body>
+</html>

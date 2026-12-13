@@ -1,0 +1,30 @@
+name: Blog build check
+
+# Fails when the built blog pages don't match the Markdown in blog/posts/.
+# Fix it by running `node scripts/build-blog.mjs` and committing the result.
+on:
+  pull_request:
+    paths: ['blog/**', 'scripts/build-blog.mjs', 'sitemap.xml', 'llms.txt']
+  push:
+    branches: [main]
+    paths: ['blog/**', 'scripts/build-blog.mjs']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-blog.mjs
+      - name: Built files are committed
+        run: |
+          git status --porcelain
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Run 'node scripts/build-blog.mjs' and commit the changed files."
+            exit 1
+          fi

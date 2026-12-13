@@ -19,6 +19,13 @@ His Nepali name is उत्सव पौडेल. Other English spellings incl
 - [cc-explain-this](https://github.com/xafold/cc-explain-this) explains steps taken by Claude Code.
 - [jev-router](https://github.com/xafold/jev-router) selects a model and reasoning effort for each message.
 
+<!-- blog:start (written by scripts/build-blog.mjs) -->
+## Blog
+
+- [All posts](https://utsavpaudel.me/blog/)
+- [How I Built Unfold, a Claude Code Skill for Interactive AI Explainers](https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/): An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.
+<!-- blog:end -->
+
 ## Links
 
 - [Portfolio](https://utsavpaudel.me/)
