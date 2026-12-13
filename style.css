@@ -488,3 +488,65 @@ button:active,a:active {transform:scale(.97)}
   .plot .walkthrough {width:min(50vw,79svh)}
   .plot figcaption {margin:0;font-size:var(--small)}
 }
+
+/* The portrait resolves from a halftone, then responds to the pointer. */
+.scene {overflow:hidden}
+#shimmer {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.in-depth #shimmer {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes rise-name {
+    from {clip-path:inset(0 0 100% 0);transform:translateY(.5em) rotate(4deg)}
+    to {clip-path:inset(-15%);transform:none}
+  }
+  @keyframes mark-name {
+    from {opacity:0;transform:translate(1em,-.56em) rotate(120deg)}
+    to {opacity:1;transform:none}
+  }
+  @keyframes enter-project {
+    from {opacity:0;transform:perspective(950px) translateY(35px) rotateX(-9deg) scale(.96)}
+  }
+  @keyframes advance {
+    from {opacity:0;transform:translateX(-30px)}
+  }
+  @keyframes unfold-title {
+    from {clip-path:inset(0 100% 0 0);translate:0 10px}
+    to {clip-path:inset(-15%);translate:0}
+  }
+  @keyframes guide {
+    0%,100% {translate:0}
+    45% {translate:0 5px}
+  }
+  h1 span {display:inline-block;animation:rise-name .82s var(--ease) backwards;transform-origin:left bottom}
+  h1 span:nth-of-type(2) {animation-delay:.105s}
+  h1 .stop {animation:mark-name .75s var(--ease) .32s backwards;transform-origin:50% 90%}
+  .role,.summary,.actions {animation:arrive .7s var(--ease) .19s backwards}
+  .summary {animation-delay:.26s}
+  .actions {animation-delay:.33s}
+  .primary .down {animation:guide 1.5s ease-in-out 1s 2}
+  .primary:hover .down {animation:none}
+  .mast nav a,.cases summary {transition:translate .24s var(--ease),color .2s}
+  .mast nav a:hover {translate:0 -3px}
+  .cases summary:hover {translate:5px 0}
+  .cases details[open] p {animation:arrive .45s var(--ease) backwards}
+  .career article.arrive,.cases details.arrive {animation-name:advance}
+  .repos article.arrive,.demo.arrive {animation-name:enter-project;animation-duration:.8s}
+  .arrive:is(h2,.email) {animation-name:unfold-title;animation-duration:.85s}
+  .plot canvas {transform:translateY(calc(var(--landing,0) * 19%)) rotate(calc(var(--landing,0) * 11deg)) scale(calc(1 - var(--landing,0) * .28))}
+  .scenery img {transform:translateY(calc((var(--travel, .5) - .5) * 12%)) scale(1.13)}
+  .scenery .evening,.scenery.late .evening {
+    display:block;opacity:1;transition:none;
+    transform:scale(calc(1.12 - var(--dusk,0) * .12));
+    clip-path:polygon(0 calc(112% - var(--dusk,0) * 112%),100% calc(100% - var(--dusk,0) * 112%),100% 100%,0 100%);
+  }
+  .range .sunrise {transform:translateY(calc(var(--climb,0) * 190px))}
+  .range .far,.range .far + .ice {transform:translateY(calc(var(--climb,0) * 87px))}
+  .range .ridge,.range .ridge + .ice {transform:translateY(calc(var(--climb,0) * 38px))}
+  .headshot {rotate:calc(var(--approach,0) * -52deg);scale:calc(1 - var(--approach,0) * .4)}
+  .email .icon {transition:transform .4s var(--ease)}
+  .email:hover .icon {transform:rotate(45deg)}
+}
+@media(prefers-reduced-motion:reduce) {
+  #shimmer {display:none}
+  .photos {transform:none!important}
+  .trail .arm {transform:none!important}
+}

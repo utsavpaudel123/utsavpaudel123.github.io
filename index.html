@@ -35,7 +35,7 @@
   <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
   <meta name="twitter:image:alt" content="Utsav Paudel, machine learning and AI engineer, at Annapurna Base Camp in Nepal.">
   <link rel="preload" as="image" href="assets/utsav.webp" imagesrcset="assets/utsav-small.webp 1050w, assets/utsav.webp 1728w" imagesizes="(max-width: 900px) 125vw, 100vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=20261213">
+  <link rel="stylesheet" href="style.css?v=20261213a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,10 +79,11 @@
     ]
   }
   </script>
-  <script defer src="main.js?v=20261213"></script>
+  <script defer src="main.js?v=20261213a"></script>
   <script defer src="cloud.js"></script>
   <script defer src="previews.js"></script>
   <script defer src="mini.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -119,6 +120,7 @@
         <img src="assets/peak.webp" width="1313" height="1750" data-photo="peak" data-place="Annapurna trail" alt="Clouds lifting from the snow above the trail." loading="lazy" fetchpriority="low" aria-hidden="true">
         <img src="assets/sunset.webp" width="1750" height="1313" data-photo="sunset" data-place="Machhapuchhre" alt="The last light on Machhapuchhre above a bank of clouds." loading="lazy" fetchpriority="low" aria-hidden="true">
       </div>
+      <canvas id="shimmer" aria-hidden="true"></canvas>
       <canvas id="cloud" aria-label="Drag the point cloud or use the arrow keys to change the viewing angle." tabindex="-1"></canvas>
       <canvas id="edge" aria-hidden="true"></canvas>
       <div class="switch js" role="group" aria-label="View the photograph or its estimated depth">
@@ -133,7 +135,7 @@
       <span role="status" class="drag"></span>
     </figure>
     <div class="introduction">
-      <h1 id="name">Utsav <br>Paudel<span aria-hidden="true" class="stop">.</span></h1>
+      <h1 id="name"><span>Utsav</span> <br><span>Paudel</span><span aria-hidden="true" class="stop">.</span></h1>
       <p class="role">Machine Learning &amp; AI Engineer</p>
       <p class="summary">I build real-time voice agents, retrieval systems and open-source tools for developers.</p>
       <div class="actions">
