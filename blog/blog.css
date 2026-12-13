@@ -13,6 +13,8 @@
 
 /* One centred reading column, the same on the index and on posts. */
 main {padding:clamp(24px,5vw,90px) var(--pad) var(--space)}
+/* The homepage turns the logo white on small screens, over its photo. The blog has no photo behind it. */
+.bar .mark {filter:none}
 main > *, main > .summary {width:100%;max-width:46rem;margin-left:auto;margin-right:auto}
 main > * p, main > * li {max-width:none}
 main h1 {font-size:var(--heading);letter-spacing:-.055em;line-height:1;font-weight:540}
