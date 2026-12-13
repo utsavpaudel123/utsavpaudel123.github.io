@@ -1,6 +1,5 @@
 (() => {
   const $ = selector => document.querySelector(selector);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 900px)');
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const themeToggle = $('#theme-toggle');
@@ -102,16 +101,4 @@
   },{rootMargin:'-35% 0px -35% 0px'});
   historyObserver.observe(about);
 
-  if (!reduced.matches) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        reveal.unobserve(entry.target);
-        if (reduced.matches) continue;
-        entry.target.style.setProperty("--delay", (Array.from(entry.target.parentNode.children).indexOf(entry.target)%4)*60+"ms");
-        entry.target.classList.add("arrive");
-      }
-    });
-    document.querySelectorAll('.introduction > *, .cases > *, .feature > *, .repos a, .career > *, .about > *, .goodbye, .email').forEach(el => reveal.observe(el));
-  }
 })();
