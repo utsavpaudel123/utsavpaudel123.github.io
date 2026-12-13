@@ -26,7 +26,8 @@ const SITE = 'https://utsavpaudel.me';
 const POSTS = join(ROOT, 'blog', 'posts');
 const AUTHOR = 'Utsav Paudel';
 const PERSON_ID = `${SITE}/#person`;
-const CSS = '/blog/blog.css?v=20261213';
+const CSS = '/blog/blog.css?v=20261213b';
+const SITE_CSS = '/style.css?v=20261213a';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -125,27 +126,55 @@ const themeScript = `<script>
   </script>`;
 
 const toggleScript = `<script>
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('portfolio-theme', next); } catch {}
-  });
+  (() => {
+    const toggle = document.getElementById('theme-toggle');
+    const show = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    };
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('portfolio-theme', next); } catch {}
+      show();
+    });
+    show();
+  })();
 </script>`;
 
-const header = `<a href="#content" class="skip">Skip to content</a>
+const symbols = `<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>`;
+
+const header = `${symbols}
+<a href="#content" class="skip">Skip to content</a>
 <header class="bar">
   <a class="mark" href="/" aria-label="Utsav Paudel, home"><img src="/favicon.svg?v=20261212" alt="" width="54" height="38"></a>
   <nav aria-label="Main">
-    <a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+    <a href="/#work">Work</a><a href="/#career">Experience</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact <svg class="icon"><use href="#up-right"/></svg></a>
   </nav>
-  <button type="button" id="theme-toggle" aria-label="Switch between dark and light mode">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+  <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
   </button>
 </header>`;
 
-const footer = (year) => `<footer class="foot">
-  <span>© ${year} Utsav Paudel, machine learning engineer in Kathmandu, Nepal</span>
-  <span><a href="/">Portfolio</a> · <a href="https://github.com/xafold" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/utshabpaudell/" rel="me">LinkedIn</a> · <a href="/blog/feed.xml">RSS</a></span>
+const footer = (year) => `<footer id="contact">
+  <div class="goodbye">
+    <span class="headshot"><img src="/assets/portrait.webp" width="638" height="850" alt="Utsav at Annapurna Base Camp" loading="lazy"></span>
+    <h2>Get in touch</h2>
+  </div>
+  <a class="email" href="mailto:paudelutsav3@gmail.com">paudelutsav3@gmail.com <svg class="icon"><use href="#up-right"/></svg></a>
+  <div class="end">
+    <span>© ${year} Utsav Paudel</span>
+    <a href="https://github.com/xafold">GitHub</a>
+    <a href="https://www.linkedin.com/in/utshabpaudell/">LinkedIn</a>
+    <a href="/blog/feed.xml">RSS</a>
+    <a href="#content">Back to top <svg class="icon up"><use href="#arrow"/></svg></a>
+  </div>
 </footer>`;
 
 function head({ title, description, url, type, extra = '', jsonld }) {
@@ -179,6 +208,7 @@ function head({ title, description, url, type, extra = '', jsonld }) {
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${SITE}/assets/social.jpg">
+  <link rel="stylesheet" href="${SITE_CSS}">
   <link rel="stylesheet" href="${CSS}">
   <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
@@ -243,20 +273,21 @@ ${header}
   <article class="post">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
     <h1>${esc(post.meta.title)}</h1>
-    <p class="meta">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Kathmandu, Nepal · <time datetime="${post.meta.date}">${longDate(post.meta.date)}</time> · ${post.minutes} min read</p>
-    ${post.meta.tags.length ? `<ul class="tags">${post.meta.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    <p class="role">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Nepal</p>
+    <p class="meta"><small><time datetime="${post.meta.date}">${longDate(post.meta.date)}</time> · ${post.minutes} min read</small></p>
+    ${post.meta.tags.length ? `<p class="tags">${post.meta.tags.map(esc).join(' · ')}</p>` : ''}
     ${toc}
     <div class="prose">
 ${post.html}
     </div>
     <aside class="author">
-      <img src="/assets/utsav-portrait-480.webp" width="96" height="96" alt="Utsav Paudel" loading="lazy">
+      <img src="/assets/portrait.webp" width="638" height="850" alt="Utsav Paudel at Annapurna Base Camp" loading="lazy">
       <div>
         <p><strong>Utsav Paudel</strong> is a machine learning engineer and AI engineer in Kathmandu, Nepal. He builds voice agents, RAG search systems, agentic AI workflows and open-source developer tools.</p>
-        <p><a href="/">See his work</a> · <a href="https://github.com/xafold" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/utshabpaudell/" rel="me">LinkedIn</a></p>
+        <a class="text-link" href="/#work">See his work <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
     </aside>
-    ${post.related.length ? `<nav class="more" aria-label="More posts"><h2>More from the blog</h2><ul>${post.related.map((r) => `<li><a href="/blog/${r.slug}/">${esc(r.meta.title)}</a></li>`).join('')}</ul></nav>` : ''}
+    ${post.related.length ? `<nav class="more" aria-label="More posts"><h2>More from the blog</h2>${post.related.map((r) => `<a href="/blog/${r.slug}/"><h3>${esc(r.meta.title)}</h3><svg class="icon"><use href="#up-right"/></svg></a>`).join('')}</nav>` : ''}
   </article>
 </main>
 ${footer(YEAR)}
@@ -293,14 +324,16 @@ function indexPage(posts) {
 ${header}
 <main id="content" class="listing">
   <h1>Blog<span class="stop">.</span></h1>
-  <p class="lead">I’m Utsav Paudel, a machine learning engineer in Kathmandu, Nepal. I write about the AI systems I build: retrieval, voice agents, agent workflows and the tools around them.</p>
+  <p class="role">Machine Learning &amp; AI Engineer in Nepal</p>
+  <p class="summary">I’m Utsav Paudel, a machine learning engineer in Kathmandu, Nepal. I write about the AI systems I build: retrieval, voice agents, agent workflows and the tools around them.</p>
   <ol class="posts">
 ${posts.map((p) => `    <li>
-      <a href="/blog/${p.slug}/">
-        <time datetime="${p.meta.date}">${longDate(p.meta.date)}</time>
-        <h2>${esc(p.meta.title)}</h2>
+      <article>
+        <small><time datetime="${p.meta.date}">${longDate(p.meta.date)}</time> · ${p.minutes} min read</small>
+        <h2><a href="/blog/${p.slug}/">${esc(p.meta.title)}</a></h2>
         <p>${esc(p.meta.description)}</p>
-      </a>
+        <a class="text-link" href="/blog/${p.slug}/" aria-hidden="true" tabindex="-1">Read the post <svg class="icon"><use href="#arrow"/></svg></a>
+      </article>
     </li>`).join('\n')}
   </ol>
 </main>

@@ -43,7 +43,8 @@
   <meta name="twitter:title" content="How I Built Unfold, a Claude Code Skill for Interactive AI Explainers | Utsav Paudel">
   <meta name="twitter:description" content="An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.">
   <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
-  <link rel="stylesheet" href="/blog/blog.css?v=20261213">
+  <link rel="stylesheet" href="/style.css?v=20261213a">
+  <link rel="stylesheet" href="/blog/blog.css?v=20261213b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -121,22 +122,28 @@
   </script>
 </head>
 <body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
 <a href="#content" class="skip">Skip to content</a>
 <header class="bar">
   <a class="mark" href="/" aria-label="Utsav Paudel, home"><img src="/favicon.svg?v=20261212" alt="" width="54" height="38"></a>
   <nav aria-label="Main">
-    <a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+    <a href="/#work">Work</a><a href="/#career">Experience</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact <svg class="icon"><use href="#up-right"/></svg></a>
   </nav>
-  <button type="button" id="theme-toggle" aria-label="Switch between dark and light mode">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+  <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
   </button>
 </header>
 <main id="content">
   <article class="post">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
     <h1>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</h1>
-    <p class="meta">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Kathmandu, Nepal · <time datetime="2026-12-13">December 13, 2026</time> · 6 min read</p>
-    <ul class="tags"><li>Claude Code</li><li>Agent skills</li><li>Transformers</li><li>Open source</li><li>ML engineering in Nepal</li></ul>
+    <p class="role">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Nepal</p>
+    <p class="meta"><small><time datetime="2026-12-13">December 13, 2026</time> · 6 min read</small></p>
+    <p class="tags">Claude Code · Agent skills · Transformers · Open source · ML engineering in Nepal</p>
     <nav class="toc" aria-label="In this post"><p>In this post</p><ol><li><a href="#what-unfold-makes">What Unfold makes</a></li><li><a href="#the-design-rules-that-mattered">The design rules that mattered</a></li><li><a href="#how-the-skill-checks-its-own-work">How the skill checks its own work</a></li><li><a href="#narration-without-pasting-keys">Narration without pasting keys</a></li><li><a href="#what-i-learned-about-writing-agent-skills">What I learned about writing agent skills</a></li><li><a href="#try-it">Try it</a></li></ol></nav>
     <div class="prose">
 <p>Most explanations of self-attention fail in the same place. The diagram shows boxes labelled Q, K and V, a few arrows, and a softmax somewhere in the middle. Then the reader is asked to trust that the numbers work out. They never see a number.</p>
@@ -177,25 +184,46 @@
 <p>If you are an engineer in Nepal learning how transformers or classic algorithms work, I hope the examples help. And if you build something with Unfold, I would love to see it. You can find more of my work as an ML and AI engineer on <a href="https://utsavpaudel.me/">my portfolio</a>.</p>
     </div>
     <aside class="author">
-      <img src="/assets/utsav-portrait-480.webp" width="96" height="96" alt="Utsav Paudel" loading="lazy">
+      <img src="/assets/portrait.webp" width="638" height="850" alt="Utsav Paudel at Annapurna Base Camp" loading="lazy">
       <div>
         <p><strong>Utsav Paudel</strong> is a machine learning engineer and AI engineer in Kathmandu, Nepal. He builds voice agents, RAG search systems, agentic AI workflows and open-source developer tools.</p>
-        <p><a href="/">See his work</a> · <a href="https://github.com/xafold" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/utshabpaudell/" rel="me">LinkedIn</a></p>
+        <a class="text-link" href="/#work">See his work <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
     </aside>
     
   </article>
 </main>
-<footer class="foot">
-  <span>© 2026 Utsav Paudel, machine learning engineer in Kathmandu, Nepal</span>
-  <span><a href="/">Portfolio</a> · <a href="https://github.com/xafold" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/utshabpaudell/" rel="me">LinkedIn</a> · <a href="/blog/feed.xml">RSS</a></span>
+<footer id="contact">
+  <div class="goodbye">
+    <span class="headshot"><img src="/assets/portrait.webp" width="638" height="850" alt="Utsav at Annapurna Base Camp" loading="lazy"></span>
+    <h2>Get in touch</h2>
+  </div>
+  <a class="email" href="mailto:paudelutsav3@gmail.com">paudelutsav3@gmail.com <svg class="icon"><use href="#up-right"/></svg></a>
+  <div class="end">
+    <span>© 2026 Utsav Paudel</span>
+    <a href="https://github.com/xafold">GitHub</a>
+    <a href="https://www.linkedin.com/in/utshabpaudell/">LinkedIn</a>
+    <a href="/blog/feed.xml">RSS</a>
+    <a href="#content">Back to top <svg class="icon up"><use href="#arrow"/></svg></a>
+  </div>
 </footer>
 <script>
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('portfolio-theme', next); } catch {}
-  });
+  (() => {
+    const toggle = document.getElementById('theme-toggle');
+    const show = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    };
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('portfolio-theme', next); } catch {}
+      show();
+    });
+    show();
+  })();
 </script>
 </body>
 </html>
