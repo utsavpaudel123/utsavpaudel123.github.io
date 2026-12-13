@@ -1,6 +1,6 @@
 # Utsav Paudel
 
-Utsav Paudel is a machine learning engineer and AI engineer at Leapfrog Technology in Kathmandu, Nepal. He builds voice agents, retrieval systems and tools for AI-assisted development.
+Utsav Paudel is a machine learning (ML) engineer and AI engineer at Leapfrog Technology in Kathmandu, Nepal. He builds voice agents, retrieval systems and tools for AI-assisted development.
 
 His Nepali name is उत्सव पौडेल. Other English spellings include Utsab Paudel, Utsav Poudel and Utsab Poudel. His GitHub username is xafold.
 
