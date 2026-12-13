@@ -35,3 +35,9 @@ jobs:
             printf '%-45s ' "$u"
             curl -s -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url}\n' "$u" || echo "request failed"
           done
+      - name: Check live page tags
+        if: always()
+        run: |
+          curl -s "https://utsavpaudel.me/?nocache=$(date +%s)" -o home.html
+          grep -o -E '<meta name="description"[^>]*>|<meta property="og:locale"[^>]*>|<meta name="twitter:title"[^>]*>|<p class="role">[^<]*</p>|"hasOccupation"' home.html
+          printf '404 page: '; curl -s -o page404.html -w '%{http_code} ' https://utsavpaudel.me/nope-404-check; grep -o '<title>[^<]*</title>' page404.html
