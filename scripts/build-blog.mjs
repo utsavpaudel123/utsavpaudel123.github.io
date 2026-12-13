@@ -27,7 +27,7 @@ const POSTS = join(ROOT, 'blog', 'posts');
 const AUTHOR = 'Utsav Paudel';
 const PERSON_ID = `${SITE}/#person`;
 const CSS = '/blog/blog.css?v=20261213e';
-const SITE_CSS = '/style.css?v=20261213b';
+const SITE_CSS = '/style.css?v=20261213c';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

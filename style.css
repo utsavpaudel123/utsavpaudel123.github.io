@@ -556,3 +556,8 @@ button:active,a:active {transform:scale(.97)}
   .mast {width:auto;right:calc(50% + 2vw)}
   .mast nav a {white-space:nowrap}
 }
+@media(min-width:901px) and (max-width:1150px) {
+  .mast {gap:12px}
+  .mast nav {gap:clamp(8px,1vw,14px)}
+  .mast nav a {font-size:13px}
+}
