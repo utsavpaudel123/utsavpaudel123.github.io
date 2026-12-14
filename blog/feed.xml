@@ -7,6 +7,13 @@
     <description>Notes from an ML and AI engineer in Kathmandu, Nepal.</description>
     <language>en</language>
     <item>
+      <title>jev-router: Cache-Aware Model Routing for Claude Code</title>
+      <link>https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/</link>
+      <guid>https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I built jev-router, a Rust proxy that picks Haiku, Sonnet or Opus and an effort level for each Claude Code message without wasting the prompt cache.</description>
+    </item>
+    <item>
       <title>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</title>
       <link>https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/</link>
       <guid>https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/</guid>

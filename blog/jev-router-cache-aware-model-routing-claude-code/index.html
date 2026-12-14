@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jev-router: Cache-Aware Model Routing for Claude Code | Utsav Paudel</title>
+  <meta name="description" content="How I built jev-router, a Rust proxy that picks Haiku, Sonnet or Opus and an effort level for each Claude Code message without wasting the prompt cache.">
+  <meta name="author" content="Utsav Paudel">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#f8f9fb">
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+      document.documentElement.dataset.theme = ['dark','light'].includes(preference)
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="canonical" href="https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/">
+  <link rel="icon" href="/favicon.svg?v=20261212" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Utsav Paudel's blog" href="https://utsavpaudel.me/blog/feed.xml">
+  <link rel="me" href="https://github.com/xafold">
+  <link rel="me" href="https://www.linkedin.com/in/utshabpaudell/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Utsav Paudel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/">
+  <meta property="og:title" content="jev-router: Cache-Aware Model Routing for Claude Code | Utsav Paudel">
+  <meta property="og:description" content="How I built jev-router, a Rust proxy that picks Haiku, Sonnet or Opus and an effort level for each Claude Code message without wasting the prompt cache.">
+  <meta property="og:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Utsav Paudel at Annapurna Base Camp, Nepal.">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-14">
+  <meta property="article:author" content="https://utsavpaudel.me/">
+  <meta property="article:tag" content="LLM routing">
+  <meta property="article:tag" content="Claude Code">
+  <meta property="article:tag" content="Prompt caching">
+  <meta property="article:tag" content="Rust">
+  <meta property="article:tag" content="AI engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="jev-router: Cache-Aware Model Routing for Claude Code | Utsav Paudel">
+  <meta name="twitter:description" content="How I built jev-router, a Rust proxy that picks Haiku, Sonnet or Opus and an effort level for each Claude Code message without wasting the prompt cache.">
+  <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <link rel="stylesheet" href="/style.css?v=20261213c">
+  <link rel="stylesheet" href="/blog/blog.css?v=20261213e">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/#post",
+      "headline": "jev-router: Cache-Aware Model Routing for Claude Code",
+      "description": "How I built jev-router, a Rust proxy that picks Haiku, Sonnet or Opus and an effort level for each Claude Code message without wasting the prompt cache.",
+      "url": "https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/",
+      "mainEntityOfPage": "https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "wordCount": 959,
+      "keywords": [
+        "LLM routing",
+        "Claude Code",
+        "Prompt caching",
+        "Rust",
+        "AI engineering"
+      ],
+      "image": "https://utsavpaudel.me/assets/social.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://utsavpaudel.me/#person",
+        "name": "Utsav Paudel",
+        "url": "https://utsavpaudel.me/",
+        "jobTitle": "Machine Learning Engineer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kathmandu",
+          "addressCountry": "NP"
+        },
+        "sameAs": [
+          "https://github.com/xafold",
+          "https://www.linkedin.com/in/utshabpaudell/"
+        ]
+      },
+      "publisher": {
+        "@id": "https://utsavpaudel.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://utsavpaudel.me/blog/#blog",
+        "name": "Utsav Paudel's blog",
+        "url": "https://utsavpaudel.me/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Utsav Paudel",
+          "item": "https://utsavpaudel.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://utsavpaudel.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "jev-router: Cache-Aware Model Routing for Claude Code",
+          "item": "https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
+<a href="#content" class="skip">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="/" aria-label="Utsav Paudel, home"><img src="/favicon.svg?v=20261212" alt="" width="54" height="38"></a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a><a href="/#career">Experience</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact <svg class="icon"><use href="#up-right"/></svg></a>
+  </nav>
+  <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  </button>
+</header>
+<main id="content">
+  <article class="post">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+    <h1>jev-router: Cache-Aware Model Routing for Claude Code</h1>
+    <p class="role">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Nepal</p>
+    <p class="meta"><small><time datetime="2026-12-14">December 14, 2026</time> · 4 min read</small></p>
+    <p class="tags">LLM routing · Claude Code · Prompt caching · Rust · AI engineering</p>
+    <nav class="toc" aria-label="In this post"><p>In this post</p><ol><li><a href="#how-a-message-gets-routed">How a message gets routed</a></li><li><a href="#the-cache-problem">The cache problem</a></li><li><a href="#measuring-the-rules-not-trusting-them">Measuring the rules, not trusting them</a></li><li><a href="#privacy-by-default">Privacy by default</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></nav>
+    <div class="prose">
+<p>Most of my messages to a coding agent are small. “What does this function return?” doesn’t need the strongest model at its highest effort. But “change this database schema” does, and I don’t want to remember to switch models before every message.</p>
+<p><a href="https://github.com/xafold/jev-router" rel="noopener">jev-router</a> does the switching for me. It is a small Rust proxy that sits between <a href="https://claude.com/claude-code" rel="noopener">Claude Code</a> and the Anthropic API. For each message, it picks a model and an effort level: Haiku for small questions, Sonnet for everyday work, and Opus for hard or risky work. It also knows when switching would cost more than it saves.</p>
+<p>I’m an AI engineer in Kathmandu, Nepal, and choosing the right model for each request is a big part of building LLM systems that are good and affordable. This post explains how the router decides, and why the prompt cache shapes most of its rules.</p>
+<h2 id="how-a-message-gets-routed">How a message gets routed</h2>
+<p>The router asks <a href="https://docs.typesafe.ai" rel="noopener">TypeSafe Jev</a> to read each new message in one call of about 0.4 seconds. Jev returns the request type, such as explain code, review, plan or design, debug or fix, implement or chat. It also returns how much reasoning and reading the request needs, and yes or no answers to checks like “does it touch security?” and “did the last answer fail?”.</p>
+<p>From those answers, the router works in steps:</p>
+<ol><li><strong>Skip the call when it isn’t needed.</strong> Claude Code’s side requests and replies like “continue” or “yes, do it” stay on the current model. If you name a model (“switch to opus high”), that turn uses it.</li><li><strong>Pick a starting point.</strong> The request type sets the model and effort. Deep reasoning moves to a stronger model, and broad reading or “be thorough” adds effort. Haiku is used only when every signal says the message is simple.</li><li><strong>Apply the safety rules.</strong> Security, concurrency and irreversible work, like production changes, schema changes or rewriting git history, get at least Opus. A failed fix gets one step more effort, and a second failure gets a stronger model.</li><li><strong>Protect the prompt cache,</strong> described below.</li><li><strong>Send the request.</strong> The whole turn stays on that model.</li></ol>
+<p>An unclear request is capped at Sonnet on low effort, which asks you a question first. That happens only when two answers agree it lacks information only you have.</p>
+<h2 id="the-cache-problem">The cache problem</h2>
+<p>Here is the catch with switching models in the middle of a conversation. Claude Code caches the conversation so far, and later requests read that cache cheaply. Change the model, or the top-level effort, and the cache is thrown away. The next request writes the whole history again at up to twice the input price.</p>
+<p>So a naive router can lose money by switching to a cheaper model. Once a conversation’s cache is warm and holds more than 20,000 tokens, jev-router follows these rules:</p>
+<ul><li><strong>Downgrades go ahead only when they pay for themselves.</strong> The cheaper model must earn back the rewrite within 5 requests, assuming about 600 output tokens each. Sonnet to Haiku breaks even near 27,000 cached tokens. Opus to Haiku breaks even near 82,000.</li><li><strong>Upgrades go ahead only when they are worth it.</strong> The rewrite must cost $0.25 or less, or the conversation must be leaving Haiku, or a safety rule or a model you named must ask for it.</li><li><strong>Effort can move without losing the cache</strong> on models that accept a per-message effort setting, so the router changes effort freely there.</li></ul>
+<p>The proxy tracks the cache size from the prompt size the API reported for the last request. A cache left idle past its time-to-live counts as cold, so switching is free then.</p>
+<p>In a 4-turn A/B run with the same prompts, these rules cut cache writes from 75,000 to 16,000 tokens and the cost from $0.32 to $0.22.</p>
+<h2 id="measuring-the-rules-not-trusting-them">Measuring the rules, not trusting them</h2>
+<p>Routing rules are easy to write and hard to judge by feel. So the repository has a labelled set of 110 prompts, each with an acceptable range of models. <code>jev-router golden</code> scores the rules against it.</p>
+<p>The first version used five decision trees and a median vote. It put 67% of prompts in the acceptable range and sent 30% to a model that was too weak. The current rules put 96% in range. The old rules still run on the same answers and are logged for comparison, so I can see where they disagree.</p>
+<p>The local dashboard closes the loop. It shows which model handled each message and why, roughly what the router saved compared with using Opus for everything, and whether each message kept the cache. You can rate each choice as right, too weak or too strong, and after about 20 ratings the router quietly adjusts itself.</p>
+<h2 id="privacy-by-default">Privacy by default</h2>
+<p>A router reads your messages, so it should send as little as it can. jev-router sends your new message, up to 7 earlier text turns of 2,000 characters each with secrets redacted, the repository folder name, and the opening paragraph of the project’s <code>CLAUDE.md</code> or <code>README.md</code>. Tool output is never sent, and you can turn the project summary off.</p>
+<h2 id="what-i-learned">What I learned</h2>
+<ul><li><strong>The cheapest model isn’t always the cheapest choice.</strong> With caching, the cost of switching can be larger than the saving.</li><li><strong>A golden set beats intuition.</strong> Moving from 67% to 96% came from scoring rules against labelled prompts, not from guessing.</li><li><strong>Let people overrule the router.</strong> Naming a model in a message, or picking one in <code>/model</code>, always wins.</li></ul>
+<p>Try it with <code>jev-router route &quot;your prompt&quot;</code>, a dry run that shows which model it would pick and why. The code is on <a href="https://github.com/xafold/jev-router" rel="noopener">GitHub</a>. More of my work as an ML and AI engineer is on <a href="https://utsavpaudel.me/">my portfolio</a>.</p>
+    </div>
+    <aside class="author">
+      <img src="/assets/portrait.webp" width="638" height="850" alt="Utsav Paudel at Annapurna Base Camp" loading="lazy">
+      <div>
+        <p><strong>Utsav Paudel</strong> is a machine learning engineer and AI engineer in Kathmandu, Nepal. He builds voice agents, RAG search systems, agentic AI workflows and open-source developer tools.</p>
+        <a class="text-link" href="/#work">See his work <svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+    </aside>
+    <nav class="more" aria-label="More posts"><h2>More from the blog</h2><a href="/blog/unfold-interactive-ai-explainers-claude-code/"><h3>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</h3><svg class="icon"><use href="#up-right"/></svg></a></nav>
+  </article>
+</main>
+<footer id="contact">
+  <div class="goodbye">
+    <span class="headshot"><img src="/assets/portrait.webp" width="638" height="850" alt="Utsav at Annapurna Base Camp" loading="lazy"></span>
+    <h2>Get in touch</h2>
+  </div>
+  <a class="email" href="mailto:paudelutsav3@gmail.com">paudelutsav3@gmail.com <svg class="icon"><use href="#up-right"/></svg></a>
+  <div class="end">
+    <span>© 2026 Utsav Paudel</span>
+    <a href="https://github.com/xafold">GitHub</a>
+    <a href="https://www.linkedin.com/in/utshabpaudell/">LinkedIn</a>
+    <a href="/blog/feed.xml">RSS</a>
+    <a href="#content">Back to top <svg class="icon up"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+<script>
+  (() => {
+    const toggle = document.getElementById('theme-toggle');
+    const show = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    };
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('portfolio-theme', next); } catch {}
+      show();
+    });
+    show();
+  })();
+</script>
+</body>
+</html>
