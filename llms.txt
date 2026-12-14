@@ -23,6 +23,7 @@ His Nepali name is उत्सव पौडेल. Other English spellings incl
 ## Blog
 
 - [All posts](https://utsavpaudel.me/blog/)
+- [cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English](https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/): An AI engineer in Kathmandu on building cc-explain-this, a Claude Code plugin that explains each tool call, flags risky steps and never slows the agent down.
 - [How I Built Unfold, a Claude Code Skill for Interactive AI Explainers](https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/): An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.
 <!-- blog:end -->
 

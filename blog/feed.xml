@@ -7,6 +7,13 @@
     <description>Notes from an ML and AI engineer in Kathmandu, Nepal.</description>
     <language>en</language>
     <item>
+      <title>cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English</title>
+      <link>https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/</link>
+      <guid>https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>An AI engineer in Kathmandu on building cc-explain-this, a Claude Code plugin that explains each tool call, flags risky steps and never slows the agent down.</description>
+    </item>
+    <item>
       <title>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</title>
       <link>https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/</link>
       <guid>https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/</guid>
