@@ -24,6 +24,7 @@ His Nepali name is उत्सव पौडेल. Other English spellings incl
 
 - [All posts](https://utsavpaudel.me/blog/)
 - [jev-router: Cache-Aware Model Routing for Claude Code](https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/): How I built jev-router, a Rust proxy that picks Haiku, Sonnet or Opus and an effort level for each Claude Code message without wasting the prompt cache.
+- [How I Built SpotLite, Local Semantic File Search for Linux in Rust](https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/): An ML engineer in Nepal on building SpotLite, a Linux search panel that finds photos, PDF pages, video moments and code by meaning, on your own GPU.
 - [How I Built Unfold, a Claude Code Skill for Interactive AI Explainers](https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/): An ML engineer in Nepal on building Unfold, an open-source Claude Code skill that turns ideas like self-attention into interactive, checkable figures.
 <!-- blog:end -->
 

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Built SpotLite, Local Semantic File Search for Linux in Rust | Utsav Paudel</title>
+  <meta name="description" content="An ML engineer in Nepal on building SpotLite, a Linux search panel that finds photos, PDF pages, video moments and code by meaning, on your own GPU.">
+  <meta name="author" content="Utsav Paudel">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#f8f9fb">
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+      document.documentElement.dataset.theme = ['dark','light'].includes(preference)
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="canonical" href="https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/">
+  <link rel="icon" href="/favicon.svg?v=20261212" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Utsav Paudel's blog" href="https://utsavpaudel.me/blog/feed.xml">
+  <link rel="me" href="https://github.com/xafold">
+  <link rel="me" href="https://www.linkedin.com/in/utshabpaudell/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Utsav Paudel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/">
+  <meta property="og:title" content="How I Built SpotLite, Local Semantic File Search for Linux in Rust | Utsav Paudel">
+  <meta property="og:description" content="An ML engineer in Nepal on building SpotLite, a Linux search panel that finds photos, PDF pages, video moments and code by meaning, on your own GPU.">
+  <meta property="og:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Utsav Paudel at Annapurna Base Camp, Nepal.">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-14">
+  <meta property="article:author" content="https://utsavpaudel.me/">
+  <meta property="article:tag" content="Semantic search">
+  <meta property="article:tag" content="Embeddings">
+  <meta property="article:tag" content="Rust">
+  <meta property="article:tag" content="Linux">
+  <meta property="article:tag" content="ML engineering in Nepal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I Built SpotLite, Local Semantic File Search for Linux in Rust | Utsav Paudel">
+  <meta name="twitter:description" content="An ML engineer in Nepal on building SpotLite, a Linux search panel that finds photos, PDF pages, video moments and code by meaning, on your own GPU.">
+  <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <link rel="stylesheet" href="/style.css?v=20261213c">
+  <link rel="stylesheet" href="/blog/blog.css?v=20261213e">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/#post",
+      "headline": "How I Built SpotLite, Local Semantic File Search for Linux in Rust",
+      "description": "An ML engineer in Nepal on building SpotLite, a Linux search panel that finds photos, PDF pages, video moments and code by meaning, on your own GPU.",
+      "url": "https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/",
+      "mainEntityOfPage": "https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "wordCount": 1023,
+      "keywords": [
+        "Semantic search",
+        "Embeddings",
+        "Rust",
+        "Linux",
+        "ML engineering in Nepal"
+      ],
+      "image": "https://utsavpaudel.me/assets/social.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://utsavpaudel.me/#person",
+        "name": "Utsav Paudel",
+        "url": "https://utsavpaudel.me/",
+        "jobTitle": "Machine Learning Engineer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kathmandu",
+          "addressCountry": "NP"
+        },
+        "sameAs": [
+          "https://github.com/xafold",
+          "https://www.linkedin.com/in/utshabpaudell/"
+        ]
+      },
+      "publisher": {
+        "@id": "https://utsavpaudel.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://utsavpaudel.me/blog/#blog",
+        "name": "Utsav Paudel's blog",
+        "url": "https://utsavpaudel.me/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Utsav Paudel",
+          "item": "https://utsavpaudel.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://utsavpaudel.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How I Built SpotLite, Local Semantic File Search for Linux in Rust",
+          "item": "https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
+<a href="#content" class="skip">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="/" aria-label="Utsav Paudel, home"><img src="/favicon.svg?v=20261212" alt="" width="54" height="38"></a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a><a href="/#career">Experience</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact <svg class="icon"><use href="#up-right"/></svg></a>
+  </nav>
+  <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  </button>
+</header>
+<main id="content">
+  <article class="post">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+    <h1>How I Built SpotLite, Local Semantic File Search for Linux in Rust</h1>
+    <p class="role">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Nepal</p>
+    <p class="meta"><small><time datetime="2026-12-14">December 14, 2026</time> · 5 min read</small></p>
+    <p class="tags">Semantic search · Embeddings · Rust · Linux · ML engineering in Nepal</p>
+    <nav class="toc" aria-label="In this post"><p>In this post</p><ol><li><a href="#what-spotlite-searches">What SpotLite searches</a></li><li><a href="#one-model-for-text-pictures-and-sound">One model for text, pictures and sound</a></li><li><a href="#meaning-first-but-your-exact-words-win">Meaning first, but your exact words win</a></li><li><a href="#fast-enough-to-search-while-you-type">Fast enough to search while you type</a></li><li><a href="#built-on-someone-else-s-good-idea">Built on someone else’s good idea</a></li><li><a href="#what-i-took-from-it">What I took from it</a></li></ol></nav>
+    <div class="prose">
+<p>I can never find a file by its name. I remember what was in it: the screenshot with the Python error, the page of the lease about pets, the moment in a video where the zebras cross. File search on Linux mostly looks at names and paths, so I built a search panel that looks at what is inside.</p>
+<p><a href="https://github.com/xafold/SpotLite" rel="noopener">SpotLite</a> is a Spotlight-style panel for Linux. You press Ctrl+Shift+Space, describe what you remember, and it opens the file at the right place: the PDF page, the second in the video, or the line of code. Everything runs on your own machine. Your files never leave it.</p>
+<p>I’m a machine learning engineer in Kathmandu, Nepal, and most of my day job is retrieval: deciding which piece of text, image or record answers a question. SpotLite is the same problem on my own laptop. This post covers how it works and what I learned building it.</p>
+<h2 id="what-spotlite-searches">What SpotLite searches</h2>
+<p>SpotLite indexes photos, screenshots, PDFs page by page, Word, ODT, RTF, Markdown, HTML and text files, audio, and video, both its frames and its sound. Each piece is turned into a vector, so a search for “a dog on a beach” finds the photo and “the part about salaries” finds the page.</p>
+<p>Two prefixes change what it searches:</p>
+<ul><li><strong><code>code:</code></strong> searches the code folders you choose, by what the code does or by a function’s name. Git-ignored files and secrets are left out.</li><li><strong><code>search:</code></strong> shows Google’s results inside the panel, in a web view that has no access to your files.</li></ul>
+<p>It also works from a terminal, so scripts and AI agents can use it. <code>spotlite search &quot;what to do when a volcano erupts&quot;</code> prints the matching file and page, <code>--text</code> prints the matched page, and <code>--json</code> prints every field. The repository includes a Claude Code skill, so the agent can find your files when you ask it to.</p>
+<h2 id="one-model-for-text-pictures-and-sound">One model for text, pictures and sound</h2>
+<p>The core is Google’s EmbeddingGemma 2, about 740 million parameters, with one 768-dimension vector space for text, images and audio. Because everything lives in the same space, a text query can match a photo, a video frame or a 30-second window of sound with no separate model for each.</p>
+<p>The model runs through <a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a> on Vulkan, so it works on NVIDIA, AMD and Intel GPUs. When there is no GPU, or not enough free GPU memory because a browser or game is using it, SpotLite falls back to the CPU. The results are the same, only slower.</p>
+<p>The model is multilingual, which matters to me. In the demo, a query typed in Nepali finds a photo of dogs in snow.</p>
+<p>The rest of the pipeline uses tools that already do their job well:</p>
+<ul><li><strong>PDFium</strong> reads PDF text and page images. Scanned pages go through OCR.</li><li><strong>Tesseract</strong> reads the words in screenshots and scans, so an error message in a screenshot is searchable.</li><li><strong>FFmpeg</strong> pulls one frame per shot, at most every 3 seconds, and the sound in 30-second windows.</li></ul>
+<h2 id="meaning-first-but-your-exact-words-win">Meaning first, but your exact words win</h2>
+<p>Pure vector search has a known weakness. If you type a project name or an exact error message, you want the file that contains those words. A file that only means something similar shouldn’t outrank it.</p>
+<p>So SpotLite keeps two indexes in one SQLite database: float16 vectors for meaning and an FTS5 table with Porter stemming for words. Ranking blends them:</p>
+<ul><li><strong>Meaning:</strong> how far a segment’s similarity stands out from the rest, measured in standard deviations, not raw cosine scores.</li><li><strong>Rare words count more than common ones.</strong> A file with all the query’s words together ranks first.</li><li><strong>The query’s most specific word matters.</strong> A page about “taken into hospital” that lacks “spiderman” counts for less when you searched for both.</li></ul>
+<p>These word rules made a measurable difference. On 24 real searches over my own index of 579 files, all 24 put the expected file at the expected rank and 22 put it first. Before the word rules, the same check passed 20 of 23.</p>
+<h2 id="fast-enough-to-search-while-you-type">Fast enough to search while you type</h2>
+<p>A search panel has to answer as you type, or it feels broken. The engine is one Rust binary with two services. <code>index-service</code> crawls your folders and embeds only what is new. <code>search-service</code> keeps the index and the text encoder loaded, then lets go of the GPU after 5 minutes without a search.</p>
+<p>On my laptop, an i7-12700H with an RTX 3050 Ti with 4 GB, over that 579-file index of 19,340 vectors:</p>
+<ul><li><strong>Word search while you type:</strong> 13 ms at the median.</li><li><strong>Meaning search with a new query:</strong> 17 ms on the GPU, 32 ms on the CPU.</li><li><strong>Indexing a screenshot:</strong> 0.61 s on the GPU against 5.5 s on the CPU, OCR included.</li></ul>
+<p>The app itself is a Tauri 2 shell with WebKitGTK. On COSMIC, KDE, Sway and Hyprland, the panel is a layer-shell overlay, so it can grow from the search box to the results.</p>
+<h2 id="built-on-someone-else-s-good-idea">Built on someone else’s good idea</h2>
+<p>SpotLite is inspired by <a href="https://github.com/ARahim3/DigUp" rel="noopener">DigUp</a>, a Mac app by Abdur Rahim. The app shell, the panel’s behaviour, the index schema and the search pipeline started from DigUp’s. I then rewrote the engine in Rust for Linux. Starting from a design that already worked let me spend my time on ranking and speed instead of layout.</p>
+<h2 id="what-i-took-from-it">What I took from it</h2>
+<ul><li><strong>Hybrid search beats either half alone.</strong> Vectors find what you mean. Words find what you said. People expect both.</li><li><strong>Write the evaluation before the tweaks.</strong> The 24-query check told me which ranking rules helped, and which only felt clever.</li><li><strong>Keep private data local.</strong> Nobody wants their lease or screenshots uploaded to find them again. A 740M-parameter model on a laptop GPU is enough.</li></ul>
+<p>SpotLite runs on x86-64 Linux with Wayland or X11 and is tested on Pop!_OS 24.04 and Ubuntu 24.04. The code, release and install steps are on <a href="https://github.com/xafold/SpotLite" rel="noopener">GitHub</a> under the MIT license. You can see more of my work as an ML and AI engineer on <a href="https://utsavpaudel.me/">my portfolio</a>.</p>
+    </div>
+    <aside class="author">
+      <img src="/assets/portrait.webp" width="638" height="850" alt="Utsav Paudel at Annapurna Base Camp" loading="lazy">
+      <div>
+        <p><strong>Utsav Paudel</strong> is a machine learning engineer and AI engineer in Kathmandu, Nepal. He builds voice agents, RAG search systems, agentic AI workflows and open-source developer tools.</p>
+        <a class="text-link" href="/#work">See his work <svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+    </aside>
+    <nav class="more" aria-label="More posts"><h2>More from the blog</h2><a href="/blog/jev-router-cache-aware-model-routing-claude-code/"><h3>jev-router: Cache-Aware Model Routing for Claude Code</h3><svg class="icon"><use href="#up-right"/></svg></a><a href="/blog/unfold-interactive-ai-explainers-claude-code/"><h3>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</h3><svg class="icon"><use href="#up-right"/></svg></a></nav>
+  </article>
+</main>
+<footer id="contact">
+  <div class="goodbye">
+    <span class="headshot"><img src="/assets/portrait.webp" width="638" height="850" alt="Utsav at Annapurna Base Camp" loading="lazy"></span>
+    <h2>Get in touch</h2>
+  </div>
+  <a class="email" href="mailto:paudelutsav3@gmail.com">paudelutsav3@gmail.com <svg class="icon"><use href="#up-right"/></svg></a>
+  <div class="end">
+    <span>© 2026 Utsav Paudel</span>
+    <a href="https://github.com/xafold">GitHub</a>
+    <a href="https://www.linkedin.com/in/utshabpaudell/">LinkedIn</a>
+    <a href="/blog/feed.xml">RSS</a>
+    <a href="#content">Back to top <svg class="icon up"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+<script>
+  (() => {
+    const toggle = document.getElementById('theme-toggle');
+    const show = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    };
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('portfolio-theme', next); } catch {}
+      show();
+    });
+    show();
+  })();
+</script>
+</body>
+</html>
