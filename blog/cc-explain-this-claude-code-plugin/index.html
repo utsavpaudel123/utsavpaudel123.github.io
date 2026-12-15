@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English | Utsav Paudel</title>
+  <meta name="description" content="An AI engineer in Kathmandu on building cc-explain-this, a Claude Code plugin that explains each tool call, flags risky steps and never slows the agent down.">
+  <meta name="author" content="Utsav Paudel">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#f8f9fb">
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+      document.documentElement.dataset.theme = ['dark','light'].includes(preference)
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="canonical" href="https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/">
+  <link rel="icon" href="/favicon.svg?v=20261212" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Utsav Paudel's blog" href="https://utsavpaudel.me/blog/feed.xml">
+  <link rel="me" href="https://github.com/xafold">
+  <link rel="me" href="https://www.linkedin.com/in/utshabpaudell/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Utsav Paudel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/">
+  <meta property="og:title" content="cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English | Utsav Paudel">
+  <meta property="og:description" content="An AI engineer in Kathmandu on building cc-explain-this, a Claude Code plugin that explains each tool call, flags risky steps and never slows the agent down.">
+  <meta property="og:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Utsav Paudel at Annapurna Base Camp, Nepal.">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-14">
+  <meta property="article:author" content="https://utsavpaudel.me/">
+  <meta property="article:tag" content="Claude Code">
+  <meta property="article:tag" content="Plugins">
+  <meta property="article:tag" content="Developer tools">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="AI engineering in Nepal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English | Utsav Paudel">
+  <meta name="twitter:description" content="An AI engineer in Kathmandu on building cc-explain-this, a Claude Code plugin that explains each tool call, flags risky steps and never slows the agent down.">
+  <meta name="twitter:image" content="https://utsavpaudel.me/assets/social.jpg">
+  <link rel="stylesheet" href="/style.css?v=20261213c">
+  <link rel="stylesheet" href="/blog/blog.css?v=20261213e">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/#post",
+      "headline": "cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English",
+      "description": "An AI engineer in Kathmandu on building cc-explain-this, a Claude Code plugin that explains each tool call, flags risky steps and never slows the agent down.",
+      "url": "https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/",
+      "mainEntityOfPage": "https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "wordCount": 743,
+      "keywords": [
+        "Claude Code",
+        "Plugins",
+        "Developer tools",
+        "AI agents",
+        "AI engineering in Nepal"
+      ],
+      "image": "https://utsavpaudel.me/assets/social.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://utsavpaudel.me/#person",
+        "name": "Utsav Paudel",
+        "url": "https://utsavpaudel.me/",
+        "jobTitle": "Machine Learning Engineer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kathmandu",
+          "addressCountry": "NP"
+        },
+        "sameAs": [
+          "https://github.com/xafold",
+          "https://www.linkedin.com/in/utshabpaudell/"
+        ]
+      },
+      "publisher": {
+        "@id": "https://utsavpaudel.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://utsavpaudel.me/blog/#blog",
+        "name": "Utsav Paudel's blog",
+        "url": "https://utsavpaudel.me/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Utsav Paudel",
+          "item": "https://utsavpaudel.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://utsavpaudel.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English",
+          "item": "https://utsavpaudel.me/blog/cc-explain-this-claude-code-plugin/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
+<a href="#content" class="skip">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="/" aria-label="Utsav Paudel, home"><img src="/favicon.svg?v=20261212" alt="" width="54" height="38"></a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a><a href="/#career">Experience</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact <svg class="icon"><use href="#up-right"/></svg></a>
+  </nav>
+  <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.7 7.7 0 0 0 10.2 10.2Z"/></svg>
+    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  </button>
+</header>
+<main id="content">
+  <article class="post">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+    <h1>cc-explain-this: A Claude Code Plugin That Explains Every Step in Plain English</h1>
+    <p class="role">By <a href="/" rel="author">Utsav Paudel</a>, ML engineer in Nepal</p>
+    <p class="meta"><small><time datetime="2026-12-14">December 14, 2026</time> · 3 min read</small></p>
+    <p class="tags">Claude Code · Plugins · Developer tools · AI agents · AI engineering in Nepal</p>
+    <nav class="toc" aria-label="In this post"><p>In this post</p><ol><li><a href="#what-the-pane-shows">What the pane shows</a></li><li><a href="#the-rule-that-shaped-everything-never-slow-the-agent">The rule that shaped everything: never slow the agent</a></li><li><a href="#keeping-the-cost-low">Keeping the cost low</a></li><li><a href="#sending-only-what-the-explanation-needs">Sending only what the explanation needs</a></li><li><a href="#what-i-learned-building-it">What I learned building it</a></li></ol></nav>
+    <div class="prose">
+<p>Coding agents work fast, and that is the point. But when Claude Code runs <code>find . -name &quot;*.py&quot; -print0 | xargs -0 wc -l | sort -rn</code>, not everyone watching can read it at a glance. When I teach engineers to build with generative AI, the first question is often the simplest one: what did the agent just do?</p>
+<p><a href="https://github.com/xafold/cc-explain-this" rel="noopener">cc-explain-this</a> answers that question. It is a Claude Code plugin that shows each step the agent takes in a side pane, with a one-sentence explanation in plain English. It marks risky steps, explains failed ones, and never makes the agent wait.</p>
+<p>I’m a machine learning and AI engineer in Kathmandu, Nepal. I built this plugin for the people I teach and for myself, because reviewing an agent’s work is easier when every command comes with a sentence.</p>
+<h2 id="what-the-pane-shows">What the pane shows</h2>
+<p>The pane groups steps under the prompt that started them. Each step has a status mark, the tool name and its explanation. Shell steps also show the command.</p>
+<ul><li><strong>Details on click.</strong> The full input, any error text, a small diff for code changes, and how long the step took.</li><li><strong>Risky labels.</strong> Steps that can delete data, push code, install software or expose secrets are marked.</li><li><strong>Failed labels.</strong> A failed step shows why it failed, in words.</li><li><strong>Subagents.</strong> Each subagent gets one card with its steps and a short summary of its work.</li></ul>
+<p>It works in the terminal and in the Code tab of the desktop app. In a wide terminal the pane opens by itself. Otherwise, <code>/cc-explain-this</code> opens it.</p>
+<h2 id="the-rule-that-shaped-everything-never-slow-the-agent">The rule that shaped everything: never slow the agent</h2>
+<p>An explainer that makes the agent wait would be turned off within a day. So the explanation is always written after the step finishes, and the design keeps the agent’s path free of model calls:</p>
+<ol><li><strong>Record.</strong> When Claude calls a tool, a hook saves the step and lets the tool run at once.</li><li><strong>Queue.</strong> When the tool finishes, the step is marked as waiting.</li><li><strong>Explain.</strong> A timer runs every 500 ms and sends one waiting step to the explainer model, with your prompt and the start of the project’s <code>CLAUDE.md</code>.</li><li><strong>Show.</strong> The explanation is saved, and the pane draws it. A failed model call is tried again up to 3 times.</li></ol>
+<p>One step at a time from a timer keeps the plugin’s load steady even when the agent runs dozens of commands in a burst.</p>
+<h2 id="keeping-the-cost-low">Keeping the cost low</h2>
+<p>The explanations use your own Claude login and count against your usage, with no API key to set up. To keep that cost small, the plugin uses the small Claude Haiku model by default instead of your session’s model. You can switch to a larger model in the plugin settings if you want richer explanations.</p>
+<p>It also avoids model calls where a fixed line is just as good. Reading a file, searching with Glob or Grep, and updating a to-do list each get a fixed sentence such as “Reads a file.” Subagent steps don’t get a call each. When a subagent ends, the model writes one summary of its whole run.</p>
+<h2 id="sending-only-what-the-explanation-needs">Sending only what the explanation needs</h2>
+<p>A plugin that sees every step sees a lot, so I kept what it sends short and documented. For each explained step, it sends the start of the project’s <code>CLAUDE.md</code> or <code>README.md</code>, your prompt, the tool name, the command or file path, and, for code changes, the old and new code, each cut to a set length.</p>
+<p>It never sends the output of a step that succeeded, and it never sends file contents that Claude only read. The README lists every field and its limit, so you can check exactly what leaves your machine.</p>
+<h2 id="what-i-learned-building-it">What I learned building it</h2>
+<ul><li><strong>Put slow work off the hot path.</strong> Hooks record and return. A separate timer does the slow part.</li><li><strong>Not every step needs a model.</strong> A fixed sentence for simple tools saves cost and is just as clear.</li><li><strong>Plain English is a feature for teams.</strong> A sentence next to each command makes reviewing an agent’s work faster for experts too, not only beginners.</li></ul>
+<p>To install it, register the repository as a marketplace with <code>claude plugin marketplace add xafold/cc-explain-this</code>, then run <code>claude plugin install cc-explain-this@cc-explain-this --scope user</code>. The code is on <a href="https://github.com/xafold/cc-explain-this" rel="noopener">GitHub</a> under the MIT license. You can find more of my work on <a href="https://utsavpaudel.me/">my portfolio</a>.</p>
+    </div>
+    <aside class="author">
+      <img src="/assets/portrait.webp" width="638" height="850" alt="Utsav Paudel at Annapurna Base Camp" loading="lazy">
+      <div>
+        <p><strong>Utsav Paudel</strong> is a machine learning engineer and AI engineer in Kathmandu, Nepal. He builds voice agents, RAG search systems, agentic AI workflows and open-source developer tools.</p>
+        <a class="text-link" href="/#work">See his work <svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+    </aside>
+    <nav class="more" aria-label="More posts"><h2>More from the blog</h2><a href="/blog/jev-router-cache-aware-model-routing-claude-code/"><h3>jev-router: Cache-Aware Model Routing for Claude Code</h3><svg class="icon"><use href="#up-right"/></svg></a><a href="/blog/spotlite-local-semantic-file-search-linux/"><h3>How I Built SpotLite, Local Semantic File Search for Linux in Rust</h3><svg class="icon"><use href="#up-right"/></svg></a><a href="/blog/unfold-interactive-ai-explainers-claude-code/"><h3>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</h3><svg class="icon"><use href="#up-right"/></svg></a></nav>
+  </article>
+</main>
+<footer id="contact">
+  <div class="goodbye">
+    <span class="headshot"><img src="/assets/portrait.webp" width="638" height="850" alt="Utsav at Annapurna Base Camp" loading="lazy"></span>
+    <h2>Get in touch</h2>
+  </div>
+  <a class="email" href="mailto:paudelutsav3@gmail.com">paudelutsav3@gmail.com <svg class="icon"><use href="#up-right"/></svg></a>
+  <div class="end">
+    <span>© 2026 Utsav Paudel</span>
+    <a href="https://github.com/xafold">GitHub</a>
+    <a href="https://www.linkedin.com/in/utshabpaudell/">LinkedIn</a>
+    <a href="/blog/feed.xml">RSS</a>
+    <a href="#content">Back to top <svg class="icon up"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+<script>
+  (() => {
+    const toggle = document.getElementById('theme-toggle');
+    const show = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    };
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('portfolio-theme', next); } catch {}
+      show();
+    });
+    show();
+  })();
+</script>
+</body>
+</html>
