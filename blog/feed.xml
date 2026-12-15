@@ -14,6 +14,20 @@
       <description>An AI engineer in Kathmandu on building cc-explain-this, a Claude Code plugin that explains each tool call, flags risky steps and never slows the agent down.</description>
     </item>
     <item>
+      <title>jev-router: Cache-Aware Model Routing for Claude Code</title>
+      <link>https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/</link>
+      <guid>https://utsavpaudel.me/blog/jev-router-cache-aware-model-routing-claude-code/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I built jev-router, a Rust proxy that picks Haiku, Sonnet or Opus and an effort level for each Claude Code message without wasting the prompt cache.</description>
+    </item>
+    <item>
+      <title>How I Built SpotLite, Local Semantic File Search for Linux in Rust</title>
+      <link>https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/</link>
+      <guid>https://utsavpaudel.me/blog/spotlite-local-semantic-file-search-linux/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>An ML engineer in Nepal on building SpotLite, a Linux search panel that finds photos, PDF pages, video moments and code by meaning, on your own GPU.</description>
+    </item>
+    <item>
       <title>How I Built Unfold, a Claude Code Skill for Interactive AI Explainers</title>
       <link>https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/</link>
       <guid>https://utsavpaudel.me/blog/unfold-interactive-ai-explainers-claude-code/</guid>
