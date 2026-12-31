@@ -1,0 +1,28 @@
+name: IndexNow submit
+
+# After a push to main changes the site's pages, wait until GitHub Pages
+# serves the new sitemap, then send every URL in sitemap.xml to IndexNow
+# (Bing, Yandex, Seznam, Naver and others share submissions; Google does not
+# use IndexNow). The key file in the repo root proves the site is ours.
+# Run it by hand from the Actions tab with "Run workflow".
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'sitemap.xml', 'blog/**', 'assets/**', 'llms.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for deploy, then submit to IndexNow
+        run: python3 .github/scripts/indexnow_submit.py
